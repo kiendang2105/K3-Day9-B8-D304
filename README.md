@@ -1,4 +1,53 @@
-# K3 Day 09 - Multi-Agent E-commerce Dispute Resolution
+# K3 Day 09 - Multi-Agent E-commerce Dispute Resolution (LLM-Powered)
+
+## 🤖 Hệ Thống Multi-Agent với LLM
+
+Hệ thống này sử dụng **Qwen2.5-7B-Instruct** (7B parameters < 10B ✅) thông qua **Hugging Face Inference API** để giải quyết 50 khiếu nại thương mại điện tử một cách thông minh.
+
+### ✨ Đặc Điểm:
+- ✅ **6 specialized agents** với phân công rõ ràng
+- ✅ **LLM-powered policy decisions** (Qwen2.5-7B via HF API) - **100% LLM, NO FALLBACK**
+- ✅ **Rule-based data processing** (hiệu quả cho query & calculation)
+- ⚠️ **Requires LLM connection** (sẽ fail nếu không kết nối được API)
+- ✅ **Evidence-based** (tất cả IDs kiểm chứng được)
+- ✅ **Full traceability** (logging mọi agent action)
+
+---
+
+## 🚀 Quick Start
+
+### 1. Lấy API Key (FREE)
+```bash
+# Truy cập: https://huggingface.co/settings/tokens
+# Tạo token (Read permission)
+# Copy token
+```
+
+### 2. Setup
+```bash
+# Tạo .env file
+cp .env.example .env
+
+# Thêm token vào .env:
+# HF_API_TOKEN=hf_your_token_here
+
+# Cài dependencies
+pip install -r requirements.txt
+```
+
+### 3. Test
+```bash
+# Kiểm tra API key
+python check_api_key.py
+
+# Test 1 case
+python test_single_case.py EC_001
+
+# Chạy toàn bộ 50 cases
+python main.py
+```
+
+---
 
 ## 1. Bài toán
 

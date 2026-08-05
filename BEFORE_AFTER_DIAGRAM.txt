@@ -1,0 +1,190 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                    BEFORE vs AFTER: Fallback Logic                   ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────┐
+│                          BEFORE (With Fallback)                       │
+└──────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────┐
+    │  Input Case │
+    └──────┬──────┘
+           │
+           ▼
+    ┌─────────────────┐
+    │  Policy Agent   │
+    └──────┬──────────┘
+           │
+           ▼
+    ┌─────────────────────────┐
+    │   Call LLM API          │
+    └──────┬──────────────────┘
+           │
+           ├──────────────────────────┬─────────────────────────┐
+           │                          │                         │
+           ▼                          ▼                         ▼
+    ┌─────────────┐          ┌─────────────────┐      ┌──────────────┐
+    │  ✅ Success │          │  ❌ API Timeout │      │  ❌ No JSON  │
+    └──────┬──────┘          └────────┬────────┘      └──────┬───────┘
+           │                          │                       │
+           │                          ▼                       ▼
+           │                  ┌─────────────────────────────────────┐
+           │                  │  ⚠️  FALLBACK: Rule-Based Logic    │
+           │                  │  (if-else for 6 policy rules)      │
+           │                  └─────────────┬───────────────────────┘
+           │                                │
+           └────────────────────────────────┴───────────────────────┐
+                                                                      │
+                                                                      ▼
+                                                              ┌──────────────┐
+                                                              │  ✅ Output   │
+                                                              │  (Always)    │
+                                                              └──────────────┘
+
+    📊 Characteristics:
+    • LLM fails silently, uses fallback
+    • Output always generated (may not be from LLM)
+    • User doesn't know if LLM was used
+    • Mixed: some cases use LLM, some use rules
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│                          AFTER (LLM Only - No Fallback)               │
+└──────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────┐
+    │  Input Case │
+    └──────┬──────┘
+           │
+           ▼
+    ┌─────────────────┐
+    │  Policy Agent   │
+    └──────┬──────────┘
+           │
+           ▼
+    ┌─────────────────────────┐
+    │   Call LLM API          │
+    └──────┬──────────────────┘
+           │
+           ├──────────────────────────┬─────────────────────────┐
+           │                          │                         │
+           ▼                          ▼                         ▼
+    ┌─────────────┐          ┌─────────────────┐      ┌──────────────┐
+    │  ✅ Success │          │  ❌ API Timeout │      │  ❌ No JSON  │
+    └──────┬──────┘          └────────┬────────┘      └──────┬───────┘
+           │                          │                       │
+           │                          ▼                       ▼
+           │                  ┌─────────────────────────────────────┐
+           │                  │  🛑 RAISE EXCEPTION                │
+           │                  │  RuntimeError: LLM Required        │
+           │                  └────────┬────────────────────────────┘
+           │                           │
+           ▼                           ▼
+    ┌──────────────┐          ┌─────────────────┐
+    │  ✅ Output   │          │  ❌ STOP         │
+    │  (From LLM)  │          │  No Output       │
+    └──────────────┘          │  Error Message   │
+                              └──────────────────┘
+
+    📊 Characteristics:
+    • LLM fails loudly with exception
+    • Output ONLY if LLM succeeds
+    • User knows immediately if LLM failed
+    • Pure: 100% LLM or nothing
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         CODE COMPARISON                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────── BEFORE ────────────────────────┐
+│                                                         │
+│  except Exception as e:                                 │
+│      # Fallback to rule-based if LLM fails             │
+│      print(f"⚠️ LLM failed, using fallback: {e}")      │
+│      state = self._apply_policy_fallback(state)        │
+│                                                         │
+│  def _apply_policy_fallback(self, state):              │
+│      # 50+ lines of if-else rules                      │
+│      if order_status == "canceled" and payment > 0:    │
+│          primary_issue = "canceled_order_paid"         │
+│      elif order_status == "unavailable" and ...:       │
+│          primary_issue = "unavailable_order_paid"      │
+│      # ... more rules ...                              │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+┌──────────────────────── AFTER ─────────────────────────┐
+│                                                         │
+│  except Exception as e:                                 │
+│      # No fallback - fail hard if LLM fails            │
+│      error_msg = f"LLM policy decision failed: {e}"    │
+│      print(f"❌ {error_msg}")                          │
+│      state.errors.append(error_msg)                    │
+│      raise RuntimeError(f"Policy Agent requires LLM")  │
+│                                                         │
+│  # NO _apply_policy_fallback() function anymore        │
+│  # NO _fallback_decision() function anymore            │
+│  # 65 lines of fallback code REMOVED                   │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                           IMPACT ANALYSIS                             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────┐
+│  Metric              │  Before        │  After         │  Change    │
+├──────────────────────┼────────────────┼────────────────┼────────────┤
+│  Code Lines          │  250           │  185           │  -26%      │
+│  Functions           │  6             │  4             │  -33%      │
+│  Complexity          │  High (2 path) │  Low (1 path)  │  -50%      │
+│  LLM Required        │  No            │  Yes           │  +100%     │
+│  Output Consistency  │  Mixed         │  Pure LLM      │  +100%     │
+│  Debugging Ease      │  Hard          │  Easy          │  +100%     │
+│  Offline Support     │  Yes           │  No            │  -100%     │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                        WHEN TO USE WHICH?                             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+Use BEFORE (With Fallback) when:
+  ✅ Need offline capability
+  ✅ LLM API may be unreliable
+  ✅ Fallback results are acceptable
+  ✅ Production system needs high availability
+
+Use AFTER (LLM Only) when:
+  ✅ Internet always available
+  ✅ LLM quality is critical
+  ✅ Want 100% AI-powered decisions
+  ✅ Prefer fail-fast over silent degradation
+  ✅ Competition/research requires pure LLM
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                            DECISION TREE                              ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+                    Can you access internet?
+                              │
+                ┌─────────────┴─────────────┐
+                │                           │
+               Yes                          No
+                │                           │
+                ▼                           ▼
+      Use LLM-Only (AFTER)          Use With-Fallback (BEFORE)
+      • Pure AI decisions           • Works offline
+      • Fail fast                   • Always produces output
+      • 100% transparent            • Degraded gracefully
+
+
+═══════════════════════════════════════════════════════════════════════
+
+                          🎯 CURRENT STATUS: AFTER
+                     (100% LLM-Only, No Fallback)
+
+═══════════════════════════════════════════════════════════════════════

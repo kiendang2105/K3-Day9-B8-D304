@@ -1,0 +1,209 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║  🤖 QUICK REFERENCE - LLM-Powered Multi-Agent System                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📋 SETUP (5 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Get API Key (FREE):
+   → https://huggingface.co/settings/tokens
+   → Create token (Read permission)
+   → Copy token (starts with hf_)
+
+2. Configure:
+   cp .env.example .env
+   # Edit .env and add: HF_API_TOKEN=hf_your_token_here
+
+3. Install:
+   pip install pandas python-dotenv pydantic huggingface-hub requests
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 TESTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check API Key:
+  python check_api_key.py
+
+Demo LLM:
+  python demo_llm.py
+
+Test 1 Case:
+  python test_single_case.py EC_001
+
+Run All 50:
+  python main.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📂 KEY FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Start Here:
+  START_HERE_LLM.md          ⭐ Main guide
+  SETUP_API_KEY.md           🔑 API setup
+  QUICK_REFERENCE.txt        📋 This file
+
+Architecture:
+  architecture.md            🏗️  Original design
+  LLM_ARCHITECTURE.md        🤖 LLM details
+  CHANGES_LLM.md             🔄 What changed
+
+Code:
+  src/agents/policy_agent.py      🧠 LLM-powered agent
+  src/utils/llm_client.py         🔌 HF API client
+  src/config/constants.py         ⚙️  MODEL_NAME here
+
+Scripts:
+  main.py                    🚀 Run all cases
+  test_single_case.py        🧪 Test one case
+  check_api_key.py           🔑 Validate token
+  demo_llm.py                🎭 LLM demo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🤖 MODEL INFO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Model:      Qwen/Qwen2.5-7B-Instruct
+Parameters: 7B (< 10B ✅)
+Provider:   Hugging Face Inference API
+Cost:       FREE
+Location:   src/config/constants.py (line 6)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ COMMANDS CHEAT SHEET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Check everything is OK
+python check_api_key.py
+
+# Test LLM directly
+python demo_llm.py
+
+# Process one case
+python test_single_case.py EC_001
+
+# Show full state
+python test_single_case.py EC_001 --show-state
+
+# Run all 50 cases
+python main.py
+
+# Check outputs
+ls output/ | wc -l              # Should be 50
+cat output/EC_001.json          # View one result
+head -20 logging/trace.jsonl    # View trace logs
+cat logging/metadata.json       # View metadata
+
+# Create submission
+cd output && zip -r ../submission.zip *.json && cd ..
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🏗️  ARCHITECTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    INPUT (50 cases)
+         ↓
+    COORDINATOR
+         ↓
+    ORDER AGENT → Rule-based (Query CSV)
+         ↓
+    PAYMENT AGENT → Rule-based (Calculate)
+         ↓
+    DELIVERY AGENT → Rule-based (Compare dates)
+         ↓
+    POLICY AGENT → 🤖 LLM-Powered (AI reasoning)
+         ↓
+    VERIFIER AGENT → Rule-based (Validate)
+         ↓
+    OUTPUT (50 JSONs)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏱️  TIMING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+First Case:  ~30s (model cold start)
+Next Cases:  ~5-10s each
+Total (50):  ~5-10 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🐛 COMMON ERRORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"HF_API_TOKEN not found"
+  → Check .env file exists
+  → Check token is added to .env
+  → Run: python check_api_key.py
+
+"401 Unauthorized"
+  → Token is invalid or expired
+  → Generate new token at: https://huggingface.co/settings/tokens
+  → Update .env file
+
+"503 Model Loading"
+  → Model is starting up (first time)
+  → Script auto-retries after 20s
+  → Normal behavior, just wait
+
+"Slow response"
+  → First request: 20-30s (cold start)
+  → Later requests: 5-10s (warm)
+  → This is normal for free tier
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Setup:
+  [ ] Got Hugging Face account
+  [ ] Created API token
+  [ ] Added token to .env
+  [ ] Installed dependencies
+  [ ] python check_api_key.py → ✅
+
+Testing:
+  [ ] python demo_llm.py → ✅
+  [ ] python test_single_case.py EC_001 → ✅
+
+Production:
+  [ ] python main.py → ✅
+  [ ] ls output/ | wc -l → 50
+  [ ] All outputs valid
+
+Submission:
+  [ ] Filled individual report
+  [ ] Committed source code
+  [ ] Created submission.zip (output only)
+  [ ] Ready to submit!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  IMPORTANT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ NEVER commit .env file (has your API key!)
+❌ NEVER share your API token
+✅ .env is in .gitignore (safe)
+✅ Token is FREE (no credit card needed)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 HELP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Need help?
+  1. Read START_HERE_LLM.md
+  2. Check SETUP_API_KEY.md
+  3. Review LLM_ARCHITECTURE.md
+  4. See CHANGES_LLM.md for what changed
+
+HuggingFace Resources:
+  • Docs: https://huggingface.co/docs/api-inference
+  • Tokens: https://huggingface.co/settings/tokens
+  • Status: https://status.huggingface.co
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Last Updated: 2026-08-05
+Model: Qwen/Qwen2.5-7B-Instruct (7B)
+Status: ✅ Production Ready
+
+Good luck! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
