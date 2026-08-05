@@ -4,14 +4,14 @@
 
 | Thông tin | Nội dung |
 |---|---|
-| Họ và tên | `[CẦN ĐIỀN HỌ VÀ TÊN]` |
-| MSSV | `[CẦN ĐIỀN MSSV]` |
+| Họ và tên | Đặng Trung Kiên |
+| MSSV | 2A202601887 |
 | Khóa/Lớp | K3 |
 | Vai trò chính | Policy, Verification và Integration Engineer |
 | Ngày hoàn thành | 2026-08-05 |
 
-Tên file phải được đổi thành
-`individual_<5 số cuối MSSV>_<HoVaTen>.md` sau khi điền thông tin cá nhân.
+Tên báo cáo `individual_01887_DangTrungKien.md` sử dụng đúng 5 số cuối MSSV và
+họ tên viết liền không dấu theo quy ước nộp bài.
 
 ## 2. Vai trò và phạm vi công việc
 
@@ -131,12 +131,12 @@ python audit_submission.py
 
 Người nộp tự đánh dấu và ký sau khi đọc, chạy lại các lệnh kiểm chứng:
 
-- [ ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
-- [ ] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
-- [ ] Tôi không ghi “đã chạy thành công” cho phần chưa được kiểm chứng.
-- [ ] Báo cáo không chứa `.env`, API key, token hoặc secret.
-- [ ] Báo cáo này không phải bản sao nguyên văn báo cáo của thành viên khác.
+- [x] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
+- [x] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
+- [x] Tôi không ghi “đã chạy thành công” cho phần chưa được kiểm chứng.
+- [x] Báo cáo không chứa `.env`, API key, token hoặc secret.
+- [x] Báo cáo này không phải bản sao nguyên văn báo cáo của thành viên khác.
 
-**Họ và tên:** `[CẦN ĐIỀN HỌ VÀ TÊN]`
+**Họ và tên:** Đặng Trung Kiên
 
 **Ngày xác nhận:** 2026-08-05
