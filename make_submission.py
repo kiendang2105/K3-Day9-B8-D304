@@ -69,14 +69,29 @@ def build_zip():
 def repo_checklist():
     print("=== [3/3] checklist deliverable repo ===")
     ok = True
-    for rel in ["architecture.md", "individual_5SoCuoiMHV_HoVaTen.md",
-                "logging/trace.jsonl", "logging/metadata.json"]:
+    for rel in ["architecture.md", "logging/trace.jsonl", "logging/metadata.json"]:
         p = os.path.join(ROOT, rel)
         if not os.path.exists(p) or os.path.getsize(p) == 0:
             print("  X thiếu hoặc rỗng: %s" % rel)
             ok = False
         else:
             print("  OK %s (%d bytes)" % (rel, os.path.getsize(p)))
+
+    # Báo cáo cá nhân đặt tên theo mẫu individual_<5 số cuối MSSV>_<HoVaTen>.md,
+    # nên dò bằng glob thay vì gõ cứng một tên.
+    reports = [p for p in glob.glob(os.path.join(ROOT, "individual_*.md"))
+               if os.path.getsize(p) > 0]
+    if not reports:
+        print("  X thiếu báo cáo cá nhân (individual_*.md ở thư mục gốc)")
+        ok = False
+    else:
+        for p in reports:
+            name = os.path.basename(p)
+            print("  OK %s (%d bytes)" % (name, os.path.getsize(p)))
+            if "SoCuoiMHV" in name or "HoVaTen" in name:
+                print("     ! tên file vẫn còn placeholder — đổi thành "
+                      "individual_<5 số cuối MSSV>_<HoVaTen>.md")
+                ok = False
 
     # .env KHÔNG được tracked
     r = subprocess.run(["git", "ls-files", "--error-unmatch", ".env"],
