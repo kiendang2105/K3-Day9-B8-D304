@@ -62,23 +62,7 @@ def main():
                     help="replay từ cache, cấm gọi network, byte-diff output")
     ap.add_argument("--limit", type=int, default=0,
                     help="chỉ chạy N case đầu (smoke test, không dùng khi nộp)")
-    ap.add_argument("--evidence", choices=["full", "narrow"], default="narrow",
-                    help="seller: trong evidence_ids. "
-                         "full=mọi issue (đã đo 93.8505); "
-                         "narrow=chỉ khi seller chịu trách nhiệm (đã đo 94.2338)")
-    ap.add_argument("--entities", choices=["full", "narrow"], default="full",
-                    help="seller_ids trong affected_entities. "
-                         "full=mọi issue (đã đo 94.2338); "
-                         "narrow=bỏ ở case không phải lỗi seller (đã đo 92.4331 — TỆ HƠN)")
-    ap.add_argument("--confidence", type=float, default=None,
-                    help="ép confidence về một giá trị cố định cho mọi case "
-                         "(thí nghiệm tách biến; mặc định giữ hàm tier 0.95/0.85/0.60)")
     args = ap.parse_args()
-
-    from src.compiler import set_entity_mode, set_evidence_mode
-    set_evidence_mode(args.evidence)
-    set_entity_mode(args.entities)
-    print("[chế độ] evidence=%s  entities=%s" % (args.evidence, args.entities))
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(LOG_DIR, exist_ok=True)
@@ -136,8 +120,6 @@ def main():
         else:
             # verdict.confidence đã tính theo field LOAD-BEARING của rule thắng
             conf = verdict.confidence
-        if args.confidence is not None:
-            conf = args.confidence     # thí nghiệm tách biến confidence
         out["assessment"]["confidence"] = conf
 
         # --- SubmissionGate ---------------------------------------------------

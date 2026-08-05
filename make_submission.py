@@ -22,13 +22,7 @@ except Exception:
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT, "output")
-LOG_DIR = os.path.join(ROOT, "logging")
-ZIP_PATH = os.path.join(ROOT, "output.zip")          # README muc 8: chỉ 50 JSON
-SUBMISSION_PATH = os.path.join(ROOT, "submission.zip")  # bản đầy đủ kèm tài liệu
-
-# Không bao giờ được lọt vào zip
-FORBIDDEN = (".env", ".venv", "__pycache__", "llm_cache", ".git",
-             "trace_parts", ".pyc", "Thumbs.db", ".DS_Store")
+ZIP_PATH = os.path.join(ROOT, "output.zip")
 
 
 def run_audit():
@@ -69,73 +63,6 @@ def build_zip():
         return False
     print("  OK %s — đúng %d file, arcname trần, không thư mục lồng"
           % (os.path.basename(ZIP_PATH), len(members)))
-    return build_submission_zip(names)
-
-
-def build_submission_zip(names):
-    """submission.zip — cấu trúc đầy đủ kèm tài liệu:
-
-        submission.zip
-        |- output/EC_001.json .. EC_050.json
-        |- architecture.md
-        |- trace.jsonl
-        +- metadata.json
-
-    trace.jsonl và metadata.json nằm ở GỐC zip (không giữ thư mục logging/).
-    """
-    print("  --- submission.zip (kèm tài liệu) ---")
-    extras = [
-        (os.path.join(ROOT, "architecture.md"), "architecture.md"),
-        (os.path.join(LOG_DIR, "trace.jsonl"), "trace.jsonl"),
-        (os.path.join(LOG_DIR, "metadata.json"), "metadata.json"),
-    ]
-    for src, arc in extras:
-        if not os.path.exists(src) or os.path.getsize(src) == 0:
-            print("  X thiếu hoặc rỗng: %s" % src)
-            return False
-
-    if os.path.exists(SUBMISSION_PATH):
-        os.remove(SUBMISSION_PATH)
-    with zipfile.ZipFile(SUBMISSION_PATH, "w", zipfile.ZIP_DEFLATED) as z:
-        for n in names:
-            z.write(os.path.join(OUT_DIR, n), arcname="output/" + n)
-        for src, arc in extras:
-            z.write(src, arcname=arc)
-
-    expected = ["output/EC_%03d.json" % i for i in range(1, 51)] + \
-               ["architecture.md", "metadata.json", "trace.jsonl"]
-    with zipfile.ZipFile(SUBMISSION_PATH) as z:
-        members = sorted(z.namelist())
-        # mọi JSON trong zip phải parse được
-        for m in members:
-            if m.endswith(".json"):
-                json.loads(z.read(m).decode("utf-8"))
-        # trace phải là JSONL hợp lệ và có đủ 50 case
-        cases = set()
-        for line in z.read("trace.jsonl").decode("utf-8").splitlines():
-            if line.strip():
-                rec = json.loads(line)
-                if rec.get("case_id"):
-                    cases.add(rec["case_id"])
-        if len(cases) != 50:
-            print("  X trace.jsonl chỉ có %d case, cần 50" % len(cases))
-            return False
-
-    if members != sorted(expected):
-        print("  X nội dung submission.zip sai")
-        print("    thiếu: %s" % sorted(set(expected) - set(members))[:5])
-        print("    thừa : %s" % sorted(set(members) - set(expected))[:5])
-        return False
-
-    bad = [m for m in members if any(f in m for f in FORBIDDEN)]
-    if bad:
-        print("  X zip chứa file cấm: %s" % bad)
-        return False
-
-    size = os.path.getsize(SUBMISSION_PATH)
-    print("  OK submission.zip — 50 JSON trong output/ + 3 tài liệu ở gốc "
-          "(%.1f KB)" % (size / 1024.0))
-    print("     không có .env / .venv / cache / __pycache__ / trace_parts")
     return True
 
 
@@ -195,8 +122,7 @@ def main():
         print("\nDỪNG: đóng zip thất bại.")
         return 1
     ok = repo_checklist()
-    print("\n%s" % ("SẴN SÀNG NỘP: submission.zip (đầy đủ) và output.zip (chỉ 50 JSON)"
-                    if ok else
+    print("\n%s" % ("SẴN SÀNG NỘP: output.zip" if ok else
                     "ZIP ĐÃ TẠO nhưng checklist repo còn thiếu — xử lý trước khi nộp."))
     return 0 if ok else 2
 

@@ -89,21 +89,7 @@ else:                                conf = 0.85
 
 Agent bỏ phiếu khác code chỉ được ghi log, không làm giảm confidence.
 
-## 6. Cách sinh entities và evidence
-
-Cả hai liệt kê **đủ** mọi ID dựng được từ đơn, theo đúng thứ tự của ví dụ mẫu trong README: `order` → `item` → `payment` → `seller` → `policy`.
-
-Đã cân nhắc một cách đọc hẹp hơn — chỉ phát `seller:` khi seller là bên chịu trách nhiệm, vì "evidence là dòng dữ liệu chống đỡ kết luận". Chọn cách liệt kê đủ vì ba lý do:
-
-1. README mục 5 định nghĩa false positive rất hẹp: chỉ tính ID **không tồn tại trong CSV hoặc sai định dạng**. Một `seller:` dựng được từ CSV không rơi vào cả hai, nên evidence thừa mà hợp lệ thì không bị trừ, còn thiếu thì mất recall.
-2. Thứ tự trong ví dụ mẫu đúng bằng thứ tự một vòng lặp sinh đồng nhất.
-3. Ví dụ mẫu phát trọn bộ ID dựng được của đơn đó, không bỏ sót gì.
-
-Ảnh hưởng 34/50 case, mỗi case thêm đúng một `seller:`. Nhiều nhất 8 evidence/case, giới hạn là 10 nên không bao giờ phải cắt bớt.
-
-Đo trên 50 case: mọi đơn chỉ có 1 seller, tối đa 3 item và 3 payment. Vì vậy việc thu hẹp entities về đúng item/seller vi phạm cho kết quả trùng khớp với liệt kê tất cả.
-
-## 7. Các lớp kiểm tra
+## 6. Các lớp kiểm tra
 
 | Ở đâu | Kiểm tra gì |
 |---|---|
@@ -117,7 +103,7 @@ Cả hai liệt kê **đủ** mọi ID dựng được từ đơn, theo đúng t
 
 Case nào fail hết mọi lớp vẫn nhận `gate.minimal_output()` — file vẫn đúng schema.
 
-## 8. Trace
+## 7. Trace
 
 Chỉ `TraceWriter` được ghi trace. Mỗi case ghi ra `logging/trace_parts/EC_0NN.jsonl` riêng, cuối run mới nối lại theo thứ tự `EC_001`→`EC_050` — nên crash giữa chừng chạy lại không bị ghi trùng.
 
@@ -125,7 +111,7 @@ Các loại dòng: `run_start` · `case_start` · `shape` · `policy_engine` · 
 
 `logging/metadata.json` sinh tự động lúc kết thúc: danh sách model, framework, runtime, git SHA, sha256 của trace và 50 file output.
 
-## 9. Cách chạy
+## 8. Cách chạy
 
 ```bash
 python run.py                 # đầy đủ: code + agent + trace
@@ -136,7 +122,7 @@ python audit.py               # chạy lại 50 case + bảng rủi ro
 python make_submission.py     # audit -> zip -> checklist
 ```
 
-## 10. Kết quả lớp agent
+## 9. Kết quả lớp agent
 
 342 phiếu trên 50 case, 0 abstain, **21 phiếu khác với code (6.1%)**:
 
@@ -151,7 +137,7 @@ Cả 21 lỗi đều rơi vào đúng một việc: so sánh hai chuỗi ngày t
 
 Một chi tiết đáng ghi: phiếu `primary_issue` ban đầu sai 17/50 khi prompt liệt kê quy tắc dưới dạng văn xuôi. Viết lại thành các bước quyết định rõ ràng (F1–F6, R1–R6, dừng ở rule đầu tiên khớp) đưa về 0/50 — vẫn model đó, vẫn dữ liệu đó.
 
-## 11. Hạn chế
+## 10. Hạn chế
 
 - Bộ 50 case không có tình huống nhiều seller cùng trễ, nên nhánh chọn seller vi phạm mới chỉ được test bằng golden test, chưa gặp case thật.
 - Nhánh fallthrough của `PolicyEngine` chưa từng chạy trên 50 case — nó là dự phòng, và cũng có nghĩa chưa được kiểm chứng thật.
