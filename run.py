@@ -68,8 +68,11 @@ def main():
                          "narrow=chỉ khi seller chịu trách nhiệm (đã đo 94.2338)")
     ap.add_argument("--entities", choices=["full", "narrow"], default="full",
                     help="seller_ids trong affected_entities. "
-                         "full=mọi issue (đã đo); narrow=chỉ khi seller chịu "
-                         "trách nhiệm (CHƯA đo — thí nghiệm tiếp theo)")
+                         "full=mọi issue (đã đo 94.2338); "
+                         "narrow=bỏ ở case không phải lỗi seller (đã đo 92.4331 — TỆ HƠN)")
+    ap.add_argument("--confidence", type=float, default=None,
+                    help="ép confidence về một giá trị cố định cho mọi case "
+                         "(thí nghiệm tách biến; mặc định giữ hàm tier 0.95/0.85/0.60)")
     args = ap.parse_args()
 
     from src.compiler import set_entity_mode, set_evidence_mode
@@ -133,6 +136,8 @@ def main():
         else:
             # verdict.confidence đã tính theo field LOAD-BEARING của rule thắng
             conf = verdict.confidence
+        if args.confidence is not None:
+            conf = args.confidence     # thí nghiệm tách biến confidence
         out["assessment"]["confidence"] = conf
 
         # --- SubmissionGate ---------------------------------------------------

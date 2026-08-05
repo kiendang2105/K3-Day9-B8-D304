@@ -1,5 +1,5 @@
 {
-  "run_id": "r1785906887",
+  "run_id": "r1785907264",
   "policy_version": "EC_POLICY_V1",
   "framework": "custom-python-orchestrator (OpenAI-compatible client, NVIDIA NIM)",
   "agents_enabled": true,
@@ -42,7 +42,7 @@
     "provider_base_url": "https://integrate.api.nvidia.com/v1"
   },
   "artifacts": {
-    "trace_jsonl_sha256": "e9865587eacc750567602ddd4cd4cacbd2896e779fecfccbe091d51b15860fd7",
+    "trace_jsonl_sha256": "3f317e4b4a7c3b89ad5081ff73967672477a3b8df0308455f10aada6f4b95950",
     "n_cases": 50,
     "outputs_sha256": {
       "EC_001.json": "045e9a5253923af66ac4da0b8dc946bf541ab4bf79767c2f486c5ac0fe91ac03",
@@ -97,7 +97,7 @@
       "EC_050.json": "2d0fbc03a963be5b58d12f9ffea3f263408cb227d51b60dfd9aa2a1975feccba"
     }
   },
-  "generated_at": "2026-08-05T12:14:49",
+  "generated_at": "2026-08-05T12:21:06",
   "agent_stats": {
     "calls": 0,
     "cache_hits": 342,
