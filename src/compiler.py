@@ -22,6 +22,10 @@ def build_entities(issue, f):
     else:
         item_nos = f.item_ids
         seller_ids = f.seller_ids
+        # narrow: seller không phải bên chịu trách nhiệm -> để rỗng.
+        # Cùng logic đã làm điểm tăng ở evidence, nhưng trọng số 20% thay vì 15%.
+        if ENTITY_MODE == "narrow":
+            seller_ids = []
 
     return {
         "order_ids": [f.order_id][:CAP_ENTITY] if f.order_found else [],
@@ -51,13 +55,25 @@ def build_entities(issue, f):
 # Ví dụ mẫu README là case late_delivery_seller nên CÓ seller: — cả hai cách đọc
 # đều tái tạo đúng ví dụ đó, nên ví dụ không phân định được. Chỉ có cách nộp thử
 # rồi so điểm mới biết. Đổi bằng: python run.py --evidence narrow
-EVIDENCE_MODE = "full"
+# Đã đo: full = 93.8505 điểm, narrow = 94.2338 điểm -> narrow tốt hơn +0.3833.
+# Vì vậy mặc định chuyển sang narrow.
+EVIDENCE_MODE = "narrow"
+
+# Cùng logic áp cho affected_entities, nhưng trọng số 20% thay vì 15%.
+# CHƯA đo — đây là thí nghiệm tiếp theo.
+ENTITY_MODE = "full"
 
 
 def set_evidence_mode(mode):
     global EVIDENCE_MODE
     assert mode in ("full", "narrow"), mode
     EVIDENCE_MODE = mode
+
+
+def set_entity_mode(mode):
+    global ENTITY_MODE
+    assert mode in ("full", "narrow"), mode
+    ENTITY_MODE = mode
 
 
 def build_evidence(f, verdict, entities):
