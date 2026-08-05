@@ -6,11 +6,11 @@
 
 | Thông tin       | Nội dung     |
 | --------------- | ------------ |
-| Họ và tên       | [Họ và tên]  |
-| MSSV            | [MSSV]       |
+| Họ và tên       | Lê Quang Đức  |
+| MSSV            | 2A202601767      |
 | Khóa/Lớp        | [K3]         |
-| Vai trò chính   | [Vai trò]    |
-| Ngày hoàn thành | [YYYY-MM-DD] |
+| Vai trò chính   | Thiết kế luồng hoạt động và code    |
+| Ngày hoàn thành | [2026-08-05] |
 
 ## 2. Vai trò và phạm vi công việc
 
