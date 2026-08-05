@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import Any
 
 from .config import ROOT_CAUSE_BY_ISSUE
+from .model_client import AgentModelClient
 from .repository import CaseInput, money
 from .tracing import TraceWriter
 
@@ -33,8 +34,9 @@ VALID_ACTIONS = {
 class VerifierAgent:
     name = "verifier_agent"
 
-    def __init__(self, trace: TraceWriter) -> None:
+    def __init__(self, trace: TraceWriter, model: AgentModelClient) -> None:
         self.trace = trace
+        self.model = model
 
     @staticmethod
     def _expected_policy(
@@ -236,6 +238,32 @@ class VerifierAgent:
         delivery_finding: dict[str, Any],
     ) -> None:
         self.validate(output, case, order_finding, payment_finding, delivery_finding)
+        ai_verification = self.model.complete(
+            agent=self.name,
+            case_id=case.case_id,
+            task="verify_resolution",
+            payload={
+                "deterministic_checks_passed": [
+                    "schema",
+                    "entity_references",
+                    "financial_totals",
+                    "policy_consistency",
+                    "evidence_ids",
+                ],
+                "candidate_resolution": output,
+            },
+        )
+        if ai_verification.get("approved") is not True:
+            self.trace.emit(
+                event="model_guardrail_override",
+                agent=self.name,
+                case_id=case.case_id,
+                payload={
+                    "model_approved": ai_verification.get("approved"),
+                    "verified_approved": True,
+                    "reason": "all deterministic verification checks passed",
+                },
+            )
         self.trace.emit(
             event="verification_passed",
             agent=self.name,
@@ -247,6 +275,8 @@ class VerifierAgent:
                     "financial_totals",
                     "policy_consistency",
                     "evidence_ids",
-                ]
+                ],
+                "ai_approved": ai_verification.get("approved") is True,
+                "deterministic_approved": True,
             },
         )

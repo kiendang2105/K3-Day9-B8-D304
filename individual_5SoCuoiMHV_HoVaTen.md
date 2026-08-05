@@ -40,12 +40,14 @@ Tên file phải được đổi thành
 | Áp đúng sáu policy rule theo priority | `src/ecommerce_dispute/agents.py` | 50 decision thuộc đủ 6 issue | `python validate_outputs.py` |
 | Xác minh entity/evidence và tiền | `src/ecommerce_dispute/verifier.py` | 50 verification pass | Tìm `verification_passed` trong trace |
 | Sinh output | `output/EC_001.json`…`EC_050.json` | Chính xác 50 JSON | Đếm file và chạy validator |
-| Ghi audit artifact | `logging/trace.jsonl`, `logging/metadata.json` | 702 trace record của lần chạy mới nhất | Đọc `run_completed` cuối trace |
+| Ghi audit artifact | `logging/trace.jsonl`, `logging/metadata.json` | 1.021 trace record, 300 inference thật | Đọc `run_completed` cuối trace |
 | Kiểm thử end-to-end | `tests/test_pipeline.py` | 2/2 test pass | `python -m unittest discover -s tests -v` |
 
 Artifact cụ thể là bộ 50 output đã được kiểm tra lại từ CSV. Lần chạy chính thức
 cho phân bố: 8 canceled paid, 8 unavailable paid, 8 seller-late, 8
-logistics-late, 9 valid split payment và 9 unsupported late claim.
+logistics-late, 9 valid split payment và 9 unsupported late claim. Cả sáu agent
+đều gọi model đúng 50 lần; tổng 69.341 token, 0 API retry và 19 override được
+ghi minh bạch trong trace.
 
 ## 4. Giải thích phần kỹ thuật đã thực hiện
 
@@ -59,11 +61,11 @@ và chỉ đưa ra evidence có row nguồn. Kết quả còn phải đúng sche
 ### Cách triển khai
 
 `OlistRepository` scan CSV một lần và chỉ giữ các row thuộc 50 order. Coordinator
-gửi từng case đến Order/Seller, Payment và Delivery Agent. Mỗi agent trả finding
-có cấu trúc thay vì văn bản tự do. Policy Agent đánh giá rule từ canceled đến
-unsupported claim và dừng ở rule đầu tiên phù hợp. Coordinator dựng JSON, sau đó
-Verifier đối chiếu lại ID, tổng tiền, root cause, responsible party, refund và
-action trước khi file được coi là hợp lệ.
+dùng Llama 3.1 8B lập route rồi gửi case đến Order/Seller, Payment và Delivery
+Agent. Mỗi agent thực hiện một API inference và trả finding có cấu trúc. Policy
+Agent dùng model chọn rule; nếu model bất đồng, sự kiện override được ghi vào
+trace và guardrail tất định giữ quyền quyết định cuối. Coordinator dựng JSON,
+sau đó Verifier vừa đối chiếu ID, tiền và policy, vừa gọi model review.
 
 Tiền được xử lý bằng `Decimal` và làm tròn hai chữ số. Split payment dùng số
 payment row, không dùng số installment. Seller vi phạm được xác định theo từng
@@ -94,19 +96,19 @@ python -m unittest discover -s tests -v
 ## 5. Một quyết định kỹ thuật quan trọng
 
 - **Bối cảnh:** Policy được mô tả bằng sáu rule định lượng, trong khi output phải tái lập chính xác cho mọi lần chạy.
-- **Các phương án đã cân nhắc:** dùng LLM dưới 10B để suy luận từng case; hoặc dùng các agent rule-based với typed finding và verifier tất định.
-- **Phương án đã chọn:** multi-agent rule-based, model name khai báo là `deterministic-policy-engine-v1`, parameter size `0.0B`.
-- **Lý do:** giảm hallucination, không cần API key, tính tiền chính xác, chạy nhanh và có thể tái hiện. Agent vẫn tách domain, quyền đọc và handoff thực tế.
-- **Bằng chứng quyết định phù hợp:** 50/50 case qua verifier và validator; trace có handoff riêng cho từng domain agent.
+- **Các phương án đã cân nhắc:** chỉ dùng LLM để tự tính và quyết định; hoặc dùng model ≤10B cho mọi agent kết hợp typed finding và deterministic guardrail.
+- **Phương án đã chọn:** mọi agent gọi `meta-llama/llama-3.1-8b-instruct` (8B raw parameters) qua OpenRouter; phép tính và verifier vẫn có guardrail tất định.
+- **Lý do:** đáp ứng yêu cầu model AI ≤10B mà vẫn giảm hallucination, giữ tính tiền chính xác và có thể tái hiện. API key nằm trong `.env`, tên model nằm trong source.
+- **Bằng chứng quyết định phù hợp:** run hợp lệ có 300 model inference cho 50 case, request ID và token usage trong trace, đồng thời 50/50 case qua verifier và validator.
 
 ## 6. Một lỗi hoặc blocker đã xử lý
 
-- **Triệu chứng:** Mục “Hiểu biết end-to-end” của file mẫu hỏi về Crossref, vector index, retrieval và freshness monitoring.
-- **Bước tái hiện:** đọc file báo cáo gốc và so sánh với yêu cầu Olist trong README.
-- **Nguyên nhân gốc:** template báo cáo được sao chép từ một bài lab RAG khác.
-- **Cách xử lý:** thay toàn bộ câu hỏi và câu trả lời bằng luồng dispute resolution, policy, verification và submission artifact của bài hiện tại.
-- **Cách xác minh sau khi sửa:** tìm các từ `Crossref`, `vector index`, `retrieval`; báo cáo hoàn chỉnh không còn nội dung lạc đề.
-- **Điều học được:** artifact dạng mẫu cũng phải được kiểm tra tính nhất quán với đề bài, không chỉ điền placeholder.
+- **Triệu chứng:** ở EC_001, model từng trả `late_delivery_logistics` trong khi dữ liệu cho thấy seller giao carrier sau `shipping_limit_date`.
+- **Bước tái hiện:** chạy `python run.py` với Llama 3.1 8B qua OpenRouter và đối chiếu model decision với finding đã chuẩn hóa.
+- **Nguyên nhân gốc:** model 8B có thể hiểu sai priority hoặc trả nhãn tự do dù prompt đã cung cấp policy.
+- **Cách xử lý:** siết enum trong prompt, chuẩn hóa alias và thêm `model_guardrail_override`. Model vẫn được gọi bắt buộc, nhưng dữ liệu CSV và policy tất định giữ quyền quyết định cuối.
+- **Cách xác minh sau khi sửa:** run đủ 50 case có đúng 300 model inference, 19 override được trace, 50 verification pass và validator báo PASS.
+- **Điều học được:** model call chứng minh tính agentic, còn guardrail và audit trail bảo đảm correctness; không nên che giấu hoặc tin mù quáng vào kết quả model.
 
 ## 7. Hiểu biết về luồng end-to-end
 

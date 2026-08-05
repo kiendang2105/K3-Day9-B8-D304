@@ -1,8 +1,10 @@
 {
   "model": {
-    "name": "deterministic-policy-engine-v1",
-    "type": "rule_based",
-    "parameter_size_billion": 0.0,
+    "name": "meta-llama/llama-3.1-8b-instruct",
+    "type": "large_language_model",
+    "provider": "OpenRouter",
+    "parameter_size_billion": 8.0,
+    "parameter_size_basis": "raw_parameters",
     "assignment_limit_billion": 10.0
   },
   "framework": {
@@ -12,13 +14,31 @@
   "runtime": {
     "python_version": "3.11.9",
     "platform": "Windows-10-10.0.26200-SP0",
-    "started_at": "2026-08-05T03:19:55.566292+00:00",
-    "completed_at": "2026-08-05T03:19:56.668013+00:00",
-    "duration_seconds": 1.101875,
+    "started_at": "2026-08-05T04:06:14.044125+00:00",
+    "completed_at": "2026-08-05T04:15:05.681119+00:00",
+    "duration_seconds": 531.63554,
     "cases_processed": 50
   },
   "policy_version": "EC_POLICY_V1",
   "entrypoint": "python run.py",
+  "inference": {
+    "mode": "provider_api",
+    "api_url": "https://openrouter.ai/api/v1/chat/completions",
+    "api_key_environment_variable": "OPENROUTER_API_KEY",
+    "calls": 300,
+    "prompt_tokens": 61798,
+    "completion_tokens": 7543,
+    "total_tokens": 69341,
+    "providers": {
+      "Groq": 25,
+      "DeepInfra": 164,
+      "Novita": 109,
+      "Cloudflare": 2
+    },
+    "resolved_models": {
+      "meta-llama/llama-3.1-8b-instruct": 300
+    }
+  },
   "issue_counts": {
     "canceled_order_paid": 8,
     "late_delivery_logistics": 8,

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .agents import DeliveryAgent, OrderSellerAgent, PaymentAgent, PolicyAgent
+from .model_client import AgentModelClient
 from .repository import CaseInput, OlistRepository
 from .tracing import TraceWriter
 from .verifier import VerifierAgent
@@ -13,13 +14,19 @@ from .verifier import VerifierAgent
 class CoordinatorAgent:
     name = "coordinator_agent"
 
-    def __init__(self, repository: OlistRepository, trace: TraceWriter) -> None:
+    def __init__(
+        self,
+        repository: OlistRepository,
+        trace: TraceWriter,
+        model: AgentModelClient,
+    ) -> None:
         self.trace = trace
-        self.order_seller = OrderSellerAgent(repository, trace)
-        self.payment = PaymentAgent(repository, trace)
-        self.delivery = DeliveryAgent(trace)
-        self.policy = PolicyAgent(trace)
-        self.verifier = VerifierAgent(trace)
+        self.model = model
+        self.order_seller = OrderSellerAgent(repository, trace, model)
+        self.payment = PaymentAgent(repository, trace, model)
+        self.delivery = DeliveryAgent(trace, model)
+        self.policy = PolicyAgent(trace, model)
+        self.verifier = VerifierAgent(trace, model)
 
     @staticmethod
     def _money_as_float(value) -> float:
@@ -55,6 +62,34 @@ class CoordinatorAgent:
             case_id=case.case_id,
             payload={"order_id": case.order_id, "policy_version": case.policy_version},
         )
+        route_plan = self.model.complete(
+            agent=self.name,
+            case_id=case.case_id,
+            task="route_case",
+            payload={
+                "case_id": case.case_id,
+                "order_id": case.order_id,
+                "policy_version": case.policy_version,
+            },
+        )
+        expected_route = [
+            "order_seller_agent",
+            "payment_agent",
+            "delivery_agent",
+            "policy_agent",
+            "verifier_agent",
+        ]
+        if route_plan.get("route") != expected_route:
+            self.trace.emit(
+                event="model_guardrail_override",
+                agent=self.name,
+                case_id=case.case_id,
+                payload={
+                    "model_route": route_plan.get("route"),
+                    "verified_route": expected_route,
+                    "reason": "all required domain agents must run",
+                },
+            )
 
         order_finding = self.order_seller.analyze(case)
         self.trace.handoff(

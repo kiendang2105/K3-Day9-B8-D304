@@ -7,10 +7,11 @@ dữ liệu có thể kiểm chứng trong CSV và policy công bố trong đề
 không suy diễn refund ledger, transaction ID, tracking checkpoint hay bằng
 chứng giao sai/giao thiếu vì dataset không có các dữ liệu này.
 
-Các agent dùng rule engine tất định `deterministic-policy-engine-v1`, không dùng
-mô hình tham số và không cần API key. Tên model được khai báo trực tiếp tại
-`src/ecommerce_dispute/config.py`; kích thước tham số là `0.0B`, dưới giới hạn
-`10B` của đề bài.
+Tất cả agent dùng model `meta-llama/llama-3.1-8b-instruct` qua OpenRouter API.
+Model có 8B raw parameters, dưới giới hạn 10B của đề bài. Tên model và kích thước
+được khai báo trực tiếp tại `src/ecommerce_dispute/config.py`; chỉ API key được
+đọc từ `.env`. Rule engine tất định vẫn được giữ làm guardrail cho phép tính
+tiền, ID và policy, không thay thế lượt inference bắt buộc của agent.
 
 ## 2. Sơ đồ agent và luồng handoff
 
@@ -35,6 +36,13 @@ flowchart LR
     R --> C
     C --> T[trace.jsonl]
     C --> M[metadata.json]
+    LLM[OpenRouter / Llama 3.1 8B]
+    C <-->|AI route| LLM
+    OS <-->|AI analysis| LLM
+    P <-->|AI analysis| LLM
+    D <-->|AI analysis| LLM
+    PA <-->|AI policy decision| LLM
+    V <-->|AI verification| LLM
 ```
 
 Mỗi mũi tên có nhãn là một handoff thực tế. Handoff được ghi thành record
@@ -43,16 +51,23 @@ nhận và tên artifact. Coordinator không giả lập nhiều vai trò trong 
 từng domain agent là một class riêng, tạo finding riêng và chỉ trao đổi qua
 contract chuẩn hóa.
 
+Mỗi case tạo đúng sáu lượt inference: Coordinator, ba domain agent, Policy và
+Verifier. Với 50 case, một run hợp lệ phải có đúng 300 record
+`model_inference_completed`; pipeline dừng nếu thiếu bất kỳ lượt gọi nào.
+Nếu model trả route, policy issue hoặc verdict không nhất quán với contract đã
+kiểm chứng, pipeline ghi `model_guardrail_override` và dùng kết quả tất định.
+Không có bất đồng nào bị che giấu hoặc làm thay đổi phép tính/evidence nguồn.
+
 ## 3. Vai trò và quyền truy cập
 
 | Agent | Vai trò | Dữ liệu được đọc | Dữ liệu được ghi |
 |---|---|---|---|
-| Coordinator | Nhận case, điều phối, tổng hợp output | Input đã parse và finding của các agent | `output/EC_*.json`, trace sự kiện điều phối |
-| Order & Seller | Kiểm tra order status, item, seller, `shipping_limit_date` | `olist_orders_dataset.csv`, `olist_order_items_dataset.csv`, seller index | `order_seller_finding` trong bộ nhớ và trace tóm tắt |
-| Payment | Tổng payment, đối soát item + freight, phát hiện split payment | `olist_order_payments_dataset.csv` và hai tổng tiền được handoff | `payment_finding` trong bộ nhớ và trace tóm tắt |
-| Delivery | So sánh ngày giao thực tế với estimated date | Timestamp order đã được chuẩn hóa | `delivery_finding` trong bộ nhớ và trace tóm tắt |
-| Policy | Áp dụng policy đúng thứ tự ưu tiên | Ba domain finding, `EC_POLICY_V1` trong source | `policy_decision` trong bộ nhớ và trace quyết định |
-| Verifier | Kiểm tra schema, ID, tiền, policy và giới hạn số phần tử | Candidate output và các finding nguồn | Kết quả pass/fail; không tự sửa quyết định |
+| Coordinator | Nhận case, dùng AI lập route, điều phối và tổng hợp | Input đã parse và finding của các agent | Output, AI route và trace điều phối |
+| Order & Seller | Dùng AI review order, seller và `shipping_limit_date` | Orders, items và seller index | Finding có AI assessment và trace |
+| Payment | Dùng AI review tổng tiền và split payment | Payments và tổng item/freight | Finding có AI assessment và trace |
+| Delivery | Dùng AI review actual/estimated delivery | Timestamp order đã chuẩn hóa | Finding có AI assessment và trace |
+| Policy | Dùng AI áp dụng policy theo priority | Ba domain finding và `EC_POLICY_V1` | AI decision; guardrail ghi override nếu bất đồng |
+| Verifier | Dùng AI review sau kiểm tra schema, ID, tiền và policy | Candidate output và finding nguồn | AI review kết hợp deterministic final gate |
 
 `OlistRepository` là lớp đọc CSV duy nhất. Nó scan file một lần và chỉ index 50
 order thuộc phạm vi, đồng thời xác nhận seller của item có thật. Dataset product,
@@ -127,19 +142,25 @@ Hai lớp kiểm tra được dùng: Verifier Agent chặn từng case trong lú
 
 - `logging/trace.jsonl` bị truncate khi bắt đầu run, nên chỉ chứa lần chạy mới nhất.
 - Trace ghi `run_started`, phân tích từng agent, mọi handoff, verification,
-  `output_written` và `run_completed`.
+  `output_written`, `run_completed` và từng `model_inference_completed`.
+- Model trace có request ID, configured/resolved model, provider, token usage,
+  latency và SHA-256 của response; không ghi API key.
 - `logging/metadata.json` ghi model, parameter size, framework, Python/platform,
-  thời điểm chạy, thời lượng, số case và phân bố issue.
+  thời điểm chạy, số case, phân bố issue và tổng token API.
 - Không secret hoặc nội dung `.env` nào được ghi vào output, trace hay metadata.
 
 ## 8. Cách chạy
 
 ```powershell
+Copy-Item .env.example .env
+# Điền OPENROUTER_API_KEY vào .env
 python run.py
 python validate_outputs.py
 python -m unittest discover -s tests -v
 python package_submission.py
 ```
 
-Lần chạy được lưu trong repo đã xử lý 50 case và tạo 50 verification pass. ZIP
-nộp bài được tạo chỉ từ `output/EC_*.json`, không bao gồm source hoặc audit log.
+Lần chạy thật được lưu trong repo đã xử lý 50 case, tạo 300 inference bằng
+Llama 3.1 8B và 50 verification pass. Trace có 19 guardrail override, 0 API
+retry; metadata ghi 69.341 token. ZIP nộp bài chỉ chứa `output/EC_*.json`, không
+bao gồm source hoặc audit log.

@@ -1,12 +1,19 @@
 """Auditable runtime constants.
 
 The model name deliberately lives in source code, as required by the assignment.
-The agents use deterministic rules rather than a parameterized language model.
+The API key is the only model setting loaded from ``.env``.
 """
 
-MODEL_NAME = "deterministic-policy-engine-v1"
-PARAMETER_SIZE_BILLION = 0.0
-MODEL_TYPE = "rule_based"
+MODEL_NAME = "meta-llama/llama-3.1-8b-instruct"
+PARAMETER_SIZE_BILLION = 8.0
+PARAMETER_SIZE_BASIS = "raw_parameters"
+MODEL_TYPE = "large_language_model"
+MODEL_PROVIDER = "OpenRouter"
+MODEL_API_URL = "https://openrouter.ai/api/v1/chat/completions"
+MODEL_API_KEY_ENV = "OPENROUTER_API_KEY"
+MODEL_MAX_OUTPUT_TOKENS = 256
+MODEL_TIMEOUT_SECONDS = 60
+MODEL_CALLS_PER_CASE = 6
 POLICY_VERSION = "EC_POLICY_V1"
 PAYMENT_TOLERANCE_BRL = "0.10"
 

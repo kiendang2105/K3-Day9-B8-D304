@@ -11,7 +11,16 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .config import MODEL_NAME, MODEL_TYPE, PARAMETER_SIZE_BILLION, POLICY_VERSION
+from .config import (
+    MODEL_CALLS_PER_CASE,
+    MODEL_NAME,
+    MODEL_PROVIDER,
+    MODEL_TYPE,
+    PARAMETER_SIZE_BASIS,
+    PARAMETER_SIZE_BILLION,
+    POLICY_VERSION,
+)
+from .model_client import AgentModelClient, OpenRouterModelClient
 from .orchestrator import CoordinatorAgent
 from .repository import OlistRepository, load_cases
 from .tracing import TraceWriter
@@ -31,23 +40,33 @@ def parser() -> argparse.ArgumentParser:
     return result
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None,
+    model_client: AgentModelClient | None = None,
+) -> int:
     args = parser().parse_args(argv)
     started_at = datetime.now(timezone.utc)
     started_clock = time.perf_counter()
     trace = TraceWriter(args.trace_file)
+    if model_client is None:
+        model_client = OpenRouterModelClient(trace)
     trace.reset()
     trace.emit(
         event="run_started",
         agent="runtime",
-        payload={"model": MODEL_NAME, "policy_version": POLICY_VERSION},
+        payload={
+            "model": MODEL_NAME,
+            "model_provider": MODEL_PROVIDER,
+            "parameter_size_billion": PARAMETER_SIZE_BILLION,
+            "policy_version": POLICY_VERSION,
+        },
     )
 
     cases = load_cases(args.input_dir)
     if any(case.policy_version != POLICY_VERSION for case in cases):
         raise ValueError(f"Every input must use {POLICY_VERSION}")
     repository = OlistRepository(args.data_dir, (case.order_id for case in cases))
-    coordinator = CoordinatorAgent(repository, trace)
+    coordinator = CoordinatorAgent(repository, trace, model_client)
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     issue_counts: Counter[str] = Counter()
@@ -65,6 +84,14 @@ def main(argv: list[str] | None = None) -> int:
             payload={"path": destination.as_posix()},
         )
 
+    inference_metadata = model_client.metadata()
+    expected_model_calls = len(cases) * MODEL_CALLS_PER_CASE
+    if inference_metadata.get("calls") != expected_model_calls:
+        raise ValueError(
+            f"Expected {expected_model_calls} agent model calls, got "
+            f"{inference_metadata.get('calls')}"
+        )
+
     completed_at = datetime.now(timezone.utc)
     duration = round(time.perf_counter() - started_clock, 6)
     trace.emit(
@@ -80,7 +107,9 @@ def main(argv: list[str] | None = None) -> int:
         "model": {
             "name": MODEL_NAME,
             "type": MODEL_TYPE,
+            "provider": MODEL_PROVIDER,
             "parameter_size_billion": PARAMETER_SIZE_BILLION,
+            "parameter_size_basis": PARAMETER_SIZE_BASIS,
             "assignment_limit_billion": 10.0,
         },
         "framework": {
@@ -97,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         },
         "policy_version": POLICY_VERSION,
         "entrypoint": "python run.py",
+        "inference": inference_metadata,
         "issue_counts": dict(sorted(issue_counts.items())),
     }
     args.metadata_file.parent.mkdir(parents=True, exist_ok=True)

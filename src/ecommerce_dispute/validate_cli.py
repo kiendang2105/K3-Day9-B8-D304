@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .agents import DeliveryAgent, OrderSellerAgent, PaymentAgent
+from .model_client import ScriptedModelClient
 from .repository import OlistRepository, load_cases
 from .tracing import TraceWriter
 from .verifier import VerifierAgent
@@ -34,9 +35,10 @@ def main(argv: list[str] | None = None) -> int:
 
     repository = OlistRepository(args.data_dir, (case.order_id for case in cases))
     silent_trace = TraceWriter(None)
-    order_agent = OrderSellerAgent(repository, silent_trace)
-    payment_agent = PaymentAgent(repository, silent_trace)
-    delivery_agent = DeliveryAgent(silent_trace)
+    validation_model = ScriptedModelClient(silent_trace)
+    order_agent = OrderSellerAgent(repository, silent_trace, validation_model)
+    payment_agent = PaymentAgent(repository, silent_trace, validation_model)
+    delivery_agent = DeliveryAgent(silent_trace, validation_model)
 
     for case in cases:
         output = json.loads(

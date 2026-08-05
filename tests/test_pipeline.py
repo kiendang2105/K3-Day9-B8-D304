@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 
 from src.ecommerce_dispute.cli import main as run_main
+from src.ecommerce_dispute.model_client import ScriptedModelClient
 from src.ecommerce_dispute.repository import load_cases
+from src.ecommerce_dispute.tracing import TraceWriter
 from src.ecommerce_dispute.validate_cli import main as validate_main
 
 
@@ -33,11 +35,13 @@ class PipelineTests(unittest.TestCase):
                 "--output-dir",
                 str(output),
             ]
+            scripted_model = ScriptedModelClient(TraceWriter(trace))
             self.assertEqual(
                 0,
                 run_main(
                     common
-                    + ["--trace-file", str(trace), "--metadata-file", str(metadata)]
+                    + ["--trace-file", str(trace), "--metadata-file", str(metadata)],
+                    model_client=scripted_model,
                 ),
             )
             self.assertEqual(0, validate_main(common))
@@ -52,6 +56,24 @@ class PipelineTests(unittest.TestCase):
                 if record["event"] == "verification_passed"
             }
             self.assertEqual(50, len(verified_cases))
+            model_calls = [
+                record
+                for record in trace_records
+                if record["event"] == "model_inference_completed"
+            ]
+            self.assertEqual(300, len(model_calls))
+            agents_using_models = {record["agent"] for record in model_calls}
+            self.assertEqual(
+                {
+                    "coordinator_agent",
+                    "order_seller_agent",
+                    "payment_agent",
+                    "delivery_agent",
+                    "policy_agent",
+                    "verifier_agent",
+                },
+                agents_using_models,
+            )
 
             tampered_path = output / "EC_001.json"
             tampered = json.loads(tampered_path.read_text(encoding="utf-8"))
