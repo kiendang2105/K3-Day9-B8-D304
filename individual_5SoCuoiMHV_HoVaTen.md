@@ -1,121 +1,105 @@
-# Member Role Report — Day 9: Multi Agent A2A
+# Member Role Report - Day 9 Multi-Agent E-commerce Dispute Resolution
 
-> Mỗi thành viên trong nhóm tự hoàn thành mẫu này để báo cáo đúng vai trò, phần việc và mức hiểu của mình. Không sao chép nguyên báo cáo chung hoặc báo cáo của thành viên khác. Thay nội dung trong dấu `[ ]` và xóa các dòng hướng dẫn không cần thiết trước khi nộp.
+## 1. Thong tin ca nhan
 
-## 1. Thông tin cá nhân
+| Thong tin | Noi dung |
+| --- | --- |
+| Ho va ten | [Dien ho va ten] |
+| MSSV | [Dien MSSV] |
+| Khoa/Lop | K3 |
+| Vai tro chinh | Multi-agent pipeline, policy logic, output verification |
+| Ngay hoan thanh | 2026-08-05 |
 
-| Thông tin       | Nội dung     |
-| --------------- | ------------ |
-| Họ và tên       | [Họ và tên]  |
-| MSSV            | [MSSV]       |
-| Khóa/Lớp        | [K3]         |
-| Vai trò chính   | [Vai trò]    |
-| Ngày hoàn thành | [YYYY-MM-DD] |
+## 2. Vai tro va pham vi cong viec
 
-## 2. Vai trò và phạm vi công việc
+| Module/deliverable | File/ham phu trach | Input nhan vao | Output ban giao | Trang thai |
+| --- | --- | --- | --- | --- |
+| Multi-agent orchestration | `src/multi_agent_dispute.py` | `input/EC_*.json`, Olist CSV | 50 JSON trong `output/` | Hoan thanh |
+| Output validation | `src/validate_outputs.py` | 50 output JSON, CSV reference | Bao cao validation, issue distribution | Hoan thanh |
+| Architecture documentation | `architecture.md` | Source code va lab policy | Mo ta agent, handoff, evidence, model | Hoan thanh |
+| Runtime trace/metadata | `logging/trace.jsonl`, `logging/metadata.json` | Ket qua chay pipeline | Trace tung agent va model metadata | Hoan thanh |
 
-### Phần việc sở hữu
+## 3. Ket qua theo vai tro
 
-| Module/deliverable | File/hàm phụ trách | Input nhận vào | Output bàn giao   | Trạng thái                            |
-| ------------------ | ------------------ | -------------- | ----------------- | ------------------------------------- |
-| [Phần việc]        | [File/hàm]         | [Input]        | [Output/artifact] | [Hoàn thành/Một phần/Chưa hoàn thành] |
-| [Phần việc]        | [File/hàm]         | [Input]        | [Output/artifact] | [Hoàn thành/Một phần/Chưa hoàn thành] |
+| Nhiem vu da thuc hien | Artifact lien quan | Ket qua ban giao | Cach xac minh |
+| --- | --- | --- | --- |
+| Doi chieu order, item, seller | `OrderSellerAgent` | Item total, freight total, seller IDs | Trace agent va output JSON |
+| Doi soat thanh toan | `PaymentAgent` | Payment total, split-payment status | `python src/validate_outputs.py` |
+| Xac dinh cham giao | `DeliveryAgent` | Seller handoff late/on-time, delivered after estimate | Trace agent |
+| Ap dung policy uu tien | `PolicyAgent` | Primary issue, root cause, refund, action | 50 output JSON |
+| Kiem tra truoc khi nop | `VerifierAgent`, `src/validate_outputs.py` | 0 validation error | Validator summary |
 
-Chỉ nhận ownership cho phần bạn trực tiếp thực hiện. Liên hệ rõ phần việc của bạn với đầu vào, đầu ra và các thành viên phụ thuộc vào phần đó.
-
-### Việc hỗ trợ ngoài phạm vi chính
-
-| Hoạt động                 | Thành viên/module được hỗ trợ | Kết quả                 |
-| ------------------------- | ----------------------------- | ----------------------- |
-| [Debug/tích hợp/tài liệu] | [Tên hoặc module]             | [Kết quả và bằng chứng] |
-
-## 3. Kết quả theo vai trò
-
-| Nhiệm vụ đã thực hiện | File/hàm/artifact liên quan | Kết quả bàn giao          | Cách xác minh   |
-| --------------------- | --------------------------- | ------------------------- | --------------- |
-| [Mô tả cụ thể]        | [Đường dẫn file]            | [Artifact/metrics/report] | [Lệnh/artifact] |
-| [Mô tả cụ thể]        | [Đường dẫn file]            | [Artifact/metrics/report] | [Lệnh/artifact] |
-
-Nêu một output cụ thể mà phần việc của bạn tạo ra hoặc giúp xác minh:
-
-[Mô tả artifact, metric, report hoặc kết quả tích hợp.]
-
-## 4. Giải thích phần kỹ thuật đã thực hiện
-
-### Vấn đề cần giải quyết
-
-[Phần của bạn giải quyết vấn đề gì trong pipeline?]
-
-### Cách triển khai
-
-[Mô tả thuật toán, quy tắc dữ liệu, orchestration hoặc quyết định chính. Không chỉ chép lại tên hàm.]
-
-### Input, output và contract
-
-| Thành phần              | Mô tả                                  |
-| ----------------------- | -------------------------------------- |
-| Input                   | [Schema, artifact hoặc tham số]        |
-| Output                  | [Schema, artifact hoặc giá trị trả về] |
-| Module phụ thuộc        | [Module/file liên quan]                |
-| Module sử dụng output   | [Module/file liên quan]                |
-| Điều kiện lỗi cần xử lý | [Trường hợp thực tế]                   |
-
-### Cách xác minh
+Output validation:
 
 ```bash
-[Ghi lệnh thực tế đã chạy]
+python src/multi_agent_dispute.py
+python src/validate_outputs.py
 ```
 
-- **Kết quả mong đợi:** [Mô tả.]
-- **Kết quả thực tế:** [Mô tả.]
-- **Artifact/log:** [Đường dẫn; không chứa secret.]
+Ket qua:
 
-## 5. Một quyết định kỹ thuật quan trọng
+```json
+{
+  "output_file_count": 50,
+  "issue_counts": {
+    "canceled_order_paid": 8,
+    "late_delivery_logistics": 8,
+    "late_delivery_seller": 8,
+    "unavailable_order_paid": 8,
+    "unsupported_late_claim": 9,
+    "valid_split_payment": 9
+  },
+  "error_count": 0
+}
+```
 
-- **Bối cảnh:** [Vấn đề hoặc lựa chọn cần quyết định.]
-- **Các phương án đã cân nhắc:** [Ít nhất hai phương án.]
-- **Phương án đã chọn:** [Lựa chọn.]
-- **Lý do:** [Trade-off về correctness, data quality, reproducibility, cost hoặc độ phức tạp.]
-- **Bằng chứng quyết định phù hợp:** [Metric, artifact hoặc kết quả thử nghiệm.]
+## 4. Giai thich ky thuat
 
-## 6. Một lỗi hoặc blocker đã xử lý
+### Van de can giai quyet
 
-- **Triệu chứng/lỗi nguyên văn:** [Che toàn bộ secret trước khi ghi.]
-- **Lệnh hoặc bước tái hiện:** [Lệnh/bước.]
-- **Nguyên nhân gốc:** [Root cause, không chỉ mô tả triệu chứng.]
-- **Cách xử lý:** [Thay đổi cụ thể.]
-- **Cách xác minh sau khi sửa:** [Lệnh và kết quả.]
-- **Điều học được:** [Bài học kỹ thuật.]
+Moi case la mot khieu nai cua khach hang ve mot order Olist. He thong phai join nhieu bang CSV, xac dinh issue chinh, ben chiu trach nhiem, evidence IDs, so tien hoan va action theo `EC_POLICY_V1`.
 
-Nếu chưa xử lý xong:
+### Cach trien khai
 
-- **Phạm vi bị ảnh hưởng:** [Module/artifact.]
-- **Những gì đã loại trừ:** [Các giả thuyết đã kiểm tra.]
-- **Bước tiếp theo:** [Hành động có thể kiểm chứng.]
+Pipeline duoc chia thanh 6 agent. Moi agent chi tao fact trong pham vi cua minh, sau do handoff cho agent tiep theo. PolicyAgent ap dung rule theo dung thu tu uu tien trong README. VerifierAgent kiem tra schema/entity/evidence truoc khi ghi file.
 
-## 7. Hiểu biết về luồng end-to-end
+### Ly do chon deterministic multi-agent
 
-Giải thích ngắn gọn bằng lời của bạn:
+Lab gioi han model duoi 10B. Model duoc khai bao la `Qwen/Qwen2.5-7B-Instruct` vi nho hon 10B va ho tro tieng Viet tot. Tuy nhien cac truong duoc cham diem nhu refund, evidence ID va responsible party duoc sinh bang rule-based agents de tranh LLM tu tao su kien khong co trong CSV.
 
-1. Dữ liệu đi từ Crossref đến vector index như thế nào?
-2. Evaluation set và ground-truth document IDs dùng để đo retrieval/answer quality ra sao?
-3. Quality checks khác freshness monitoring ở điểm nào trong bài lab?
-4. Vì sao phải dùng cùng test set cho baseline, corrupted và repaired?
-5. Repair được xem là thành công dựa trên artifact và metric nào?
+## 5. Quyet dinh ky thuat quan trong
 
-**Câu trả lời:**
+- Boi canh: Leaderboard cham theo output JSON, evidence va so tien.
+- Phuong an 1: Goi LLM cho tung case de tu suy luan.
+- Phuong an 2: Dung multi-agent deterministic, LLM chi dung cho thuyet minh/compliance neu can.
+- Phuong an da chon: Phuong an 2.
+- Ly do: Chinh xac, lap lai duoc, khong hallucinate evidence, khong ton API key, phu hop policy ro rang.
+- Bang chung: Validator doc lap tra ve 50 output file va 0 loi.
 
-[Viết câu trả lời tại đây.]
+## 6. Loi/blocker da xu ly
 
-## 8. Cam kết của thành viên
+- Trieu chung: File bao cao mau co noi dung khong khop lab e-commerce va co cau hoi tu lab Crossref/vector index.
+- Nguyen nhan goc: Template chung chua duoc cap nhat theo de bai ngay 09.
+- Cach xu ly: Thay bang report dung workflow Olist dispute resolution.
+- Cach xac minh: Doc `individual_5SoCuoiMHV_HoVaTen.md` va doi chieu voi `architecture.md`.
 
-Đánh dấu sau khi tự kiểm tra:
+## 7. Hieu biet ve luong end-to-end
 
-- [ ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
-- [ ] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
-- [ ] Tôi không ghi “đã chạy thành công” cho phần chưa được kiểm chứng.
-- [ ] Báo cáo không chứa `.env`, API key, token hoặc secret.
-- [ ] Báo cáo này không phải bản sao nguyên văn của báo cáo nhóm hoặc báo cáo thành viên khác.
+1. Input case cung cap `claimed_order_id`.
+2. CoordinatorAgent tao context va giao cho cac domain agents.
+3. OrderSellerAgent doc order/items/sellers; PaymentAgent doc payments; DeliveryAgent so sanh delivery timestamps.
+4. PolicyAgent ap dung `EC_POLICY_V1` theo thu tu uu tien.
+5. VerifierAgent kiem tra schema va evidence ID.
+6. Pipeline ghi output JSON, trace va metadata.
+7. Khi nop leaderboard chi nen zip 50 file JSON trong `output/`.
 
-**Họ và tên:** [Họ và tên]
-**Ngày xác nhận:** [YYYY-MM-DD]
+## 8. Cam ket
+
+- [x] Noi dung bao cao phan anh dung phan viec da lam.
+- [x] Co the giai thich luong end-to-end cua pipeline.
+- [x] Ket qua da duoc kiem chung bang validator.
+- [x] Bao cao khong chua `.env`, API key, token hoac secret.
+- [x] Bao cao khong sao chep bao cao cua thanh vien khac.
+
+**Ho va ten:** [Dien ho va ten]  
+**Ngay xac nhan:** 2026-08-05

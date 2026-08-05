@@ -1,0 +1,22 @@
+{
+  "lab": "K3 Day 09 - Multi-Agent E-commerce Dispute Resolution",
+  "policy_version": "EC_POLICY_V1",
+  "model": {
+    "name": "Qwen/Qwen2.5-7B-Instruct",
+    "parameter_size": "7B",
+    "under_10b": true,
+    "usage": "Selected compliance model for agent reasoning; scored fields are produced by deterministic data agents."
+  },
+  "framework": "Python stdlib multi-agent pipeline",
+  "runtime": "local",
+  "input_cases": 50,
+  "output_cases": 50,
+  "agents": [
+    "CoordinatorAgent",
+    "OrderSellerAgent",
+    "PaymentAgent",
+    "DeliveryAgent",
+    "PolicyAgent",
+    "VerifierAgent"
+  ]
+}

@@ -1,0 +1,300 @@
+{"case_id": "EC_001", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "e2a03ccf5ea816036608b2d8c3ab8e60", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_001", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["f7496d659ca9fdaf323c0aae84176632"]}}
+{"case_id": "EC_001", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 131.94, "item_plus_freight_brl": 131.94, "payment_matches_items": true}}
+{"case_id": "EC_001", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["e2a03ccf5ea816036608b2d8c3ab8e60:1"], "late_seller_ids": ["f7496d659ca9fdaf323c0aae84176632"]}}
+{"case_id": "EC_001", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 12.04, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_001", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_002", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "8067c5e4834f3c0a3c8a4e921d65c5b1", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_002", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 2, "seller_ids": ["6973a06f484aacf400ece213dbf3d946"]}}
+{"case_id": "EC_002", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 180.62, "item_plus_freight_brl": 180.62, "payment_matches_items": true}}
+{"case_id": "EC_002", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_002", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_002", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_003", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "71303d7e93b399f5bcd537d124c0bcfa", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_003", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["25e6ffe976bd75618accfe16cefcbd0d"]}}
+{"case_id": "EC_003", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 109.34, "item_plus_freight_brl": 109.34, "payment_matches_items": true}}
+{"case_id": "EC_003", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_003", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 109.34, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_003", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_004", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "fd28a6dfe413804d0b89b7c9abf5b1f3", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_004", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["17a053fcb14bd219540cbde0df490be0"]}}
+{"case_id": "EC_004", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 211.96, "item_plus_freight_brl": 211.96, "payment_matches_items": true}}
+{"case_id": "EC_004", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_004", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_004", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_005", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "9a31fd9d697e9670777501f720773fd9", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_005", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_005", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 1191.5, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_005", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_005", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 1191.5, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_005", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_006", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "fe51b7fac3bea42115fa1c3b8973cba7", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_006", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["85d9eb9ddc5d00ca9336a2219c97bb13"]}}
+{"case_id": "EC_006", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 44.38, "item_plus_freight_brl": 44.38, "payment_matches_items": true}}
+{"case_id": "EC_006", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_006", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_006", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_007", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "ded456690bcb2ffd4def86541479037f", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_007", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["2ff97219cb8622eaf3cd89b7d9c09824"]}}
+{"case_id": "EC_007", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 56.4, "item_plus_freight_brl": 56.4, "payment_matches_items": true}}
+{"case_id": "EC_007", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_007", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 56.4, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_007", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_008", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "2c0032906c603dcc21cd954828fa77d0", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_008", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["c1ed9e3daf6154542826a6996af0fb8c"]}}
+{"case_id": "EC_008", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 250.57, "item_plus_freight_brl": 250.57, "payment_matches_items": true}}
+{"case_id": "EC_008", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": ["2c0032906c603dcc21cd954828fa77d0:1"], "late_seller_ids": ["c1ed9e3daf6154542826a6996af0fb8c"]}}
+{"case_id": "EC_008", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 250.57, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_008", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_009", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "3aaee056441dcae251f360b1c71a7279", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_009", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["c826c40d7b19f62a09e2d7c5e7295ee2"]}}
+{"case_id": "EC_009", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 135.35, "item_plus_freight_brl": 135.35, "payment_matches_items": true}}
+{"case_id": "EC_009", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_009", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 12.36, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_009", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_010", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "3a119f52de09d1b2700815732def8b47", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_010", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["891071be6ba827b591264c90c2ae8a63"]}}
+{"case_id": "EC_010", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 27.77, "item_plus_freight_brl": 27.77, "payment_matches_items": true}}
+{"case_id": "EC_010", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_010", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 7.78, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_010", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_011", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "2636a02ee7de9590df86a4c24b739c49", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_011", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_011", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 142.09, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_011", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_011", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 142.09, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_011", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_012", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "103de323ece563a1012b4b6adf5a81b2", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_012", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["634964b17796e64304cadf1ad3050fb7"]}}
+{"case_id": "EC_012", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 114.67, "item_plus_freight_brl": 114.67, "payment_matches_items": true}}
+{"case_id": "EC_012", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_012", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 9.67, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_012", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_013", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "ee234bfd26ca588915483995d811c1d0", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_013", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_013", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 619.86, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_013", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_013", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 619.86, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_013", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_014", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "b93b079468bdf6a20fd54cf45d1e03b6", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_014", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["cc419e0650a3c5ba77189a1882b7556a"]}}
+{"case_id": "EC_014", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 72.14, "item_plus_freight_brl": 72.14, "payment_matches_items": true}}
+{"case_id": "EC_014", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_014", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_014", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_015", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "c504f1f5fd54cc8398d57dc0da49de01", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_015", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["cfb1a033743668a192316f3c6d1d2671"]}}
+{"case_id": "EC_015", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 69.49, "item_plus_freight_brl": 69.49, "payment_matches_items": true}}
+{"case_id": "EC_015", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_015", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 69.49, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_015", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_016", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "a88edef387e2a7e457695664bf0ddfc0", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_016", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["9646c3513289980f17226a2fc4720dbd"]}}
+{"case_id": "EC_016", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 52.52, "item_plus_freight_brl": 52.52, "payment_matches_items": true}}
+{"case_id": "EC_016", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_016", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 14.52, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_016", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_017", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "dd6ee4d96f0f3cf1432c3b82818e0387", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_017", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["1dfe5347016252a7884b694d4f10f5c4"]}}
+{"case_id": "EC_017", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 72.76, "item_plus_freight_brl": 72.76, "payment_matches_items": true}}
+{"case_id": "EC_017", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_017", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 12.76, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_017", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_018", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "97c8513f2504aa8ec05534307a703dea", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_018", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["7d76b645482be4a332374e8223836592"]}}
+{"case_id": "EC_018", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 27.68, "item_plus_freight_brl": 27.68, "payment_matches_items": true}}
+{"case_id": "EC_018", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_018", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_018", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_019", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "31f935babbc97f5990e0ffd128e19541", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_019", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_019", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 74.7, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_019", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_019", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 74.7, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_019", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_020", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "96087ef44ca9abdbc4c372a3dd3c859f", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_020", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["7813ea3ebd9411dc600b4dd01f7a97b9"]}}
+{"case_id": "EC_020", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 269.08, "item_plus_freight_brl": 269.08, "payment_matches_items": true}}
+{"case_id": "EC_020", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_020", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_020", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_021", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "13d341318c77969f10d77e1382957542", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_021", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["2e1a7d075abe038c1b2743005fe42ff1"]}}
+{"case_id": "EC_021", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 38.86, "item_plus_freight_brl": 38.86, "payment_matches_items": true}}
+{"case_id": "EC_021", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_021", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 38.86, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_021", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_022", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "1f7565efbb90c33b80f467d6a75332c5", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_022", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["02d35243ea2e497335cd0f076b45675d"]}}
+{"case_id": "EC_022", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 268.98, "item_plus_freight_brl": 268.98, "payment_matches_items": true}}
+{"case_id": "EC_022", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["1f7565efbb90c33b80f467d6a75332c5:1"], "late_seller_ids": ["02d35243ea2e497335cd0f076b45675d"]}}
+{"case_id": "EC_022", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 19.98, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_022", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_023", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "5fba7c57daf631028d2a584c52799e24", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_023", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["1f50f920176fa81dab994f9023523100"]}}
+{"case_id": "EC_023", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 73.34, "item_plus_freight_brl": 73.34, "payment_matches_items": true}}
+{"case_id": "EC_023", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_023", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_023", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_024", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "d8716a985f69a46751cc046b0fea0d98", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_024", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_024", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 87.08, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_024", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_024", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 87.08, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_024", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_025", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "e06ff711ddcab05c3651a9b1bb003950", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_025", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 3, "seller_ids": ["391fc6631aebcf3004804e51b40bcf1e"]}}
+{"case_id": "EC_025", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 184.32, "item_plus_freight_brl": 184.32, "payment_matches_items": true}}
+{"case_id": "EC_025", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_025", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_025", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 8}}
+{"case_id": "EC_026", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "966f96af9d189dc428ff04ebbca821b8", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_026", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["5f2684dab12e59f83bef73ae57724e45"]}}
+{"case_id": "EC_026", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 142.34, "item_plus_freight_brl": 142.34, "payment_matches_items": true}}
+{"case_id": "EC_026", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_026", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 142.34, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_026", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_027", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "2f346d92b11fcc7c342b3392b174cf3b", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_027", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_027", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 74.7, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_027", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_027", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 74.7, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_027", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_028", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "80f0181edc2f4a5bd3384a3c39a83cee", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_028", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_028", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 61.19, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_028", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_028", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 61.19, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_028", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_029", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "5c932e0a181410b67c77daaed30991af", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_029", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 3, "seller_ids": ["88460e8ebdecbfecb5f9601833981930"]}}
+{"case_id": "EC_029", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 492.21, "item_plus_freight_brl": 492.21, "payment_matches_items": true}}
+{"case_id": "EC_029", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["5c932e0a181410b67c77daaed30991af:1", "5c932e0a181410b67c77daaed30991af:2", "5c932e0a181410b67c77daaed30991af:3"], "late_seller_ids": ["88460e8ebdecbfecb5f9601833981930"]}}
+{"case_id": "EC_029", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 42.51, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_029", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 7}}
+{"case_id": "EC_030", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "405be8487a7fde1db0bc31ad6b08050a", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_030", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["cfb1a033743668a192316f3c6d1d2671"]}}
+{"case_id": "EC_030", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 3, "payment_total_brl": 25.84, "item_plus_freight_brl": 25.84, "payment_matches_items": true}}
+{"case_id": "EC_030", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_030", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_030", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 7}}
+{"case_id": "EC_031", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "4274ff4a5df607e75b32b80e2f8eda3f", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_031", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["88ae906ea2acf6971f26c3e8b7cb4357"]}}
+{"case_id": "EC_031", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 89.44, "item_plus_freight_brl": 89.44, "payment_matches_items": true}}
+{"case_id": "EC_031", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_031", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 7.44, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_031", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_032", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "c4dad201936ed30eef3c94fafa59ed6e", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_032", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 2, "seller_ids": ["1a932caad4f9d804097d7f8e615baed1"]}}
+{"case_id": "EC_032", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 267.66, "item_plus_freight_brl": 267.66, "payment_matches_items": true}}
+{"case_id": "EC_032", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_032", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_032", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_033", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "a5c8f3a11dcb9bd9b0acdfb8101dfdc8", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_033", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["1025f0e2d44d7041d6cf58b6550e0bfa"]}}
+{"case_id": "EC_033", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 138.72, "item_plus_freight_brl": 138.72, "payment_matches_items": true}}
+{"case_id": "EC_033", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["a5c8f3a11dcb9bd9b0acdfb8101dfdc8:1"], "late_seller_ids": ["1025f0e2d44d7041d6cf58b6550e0bfa"]}}
+{"case_id": "EC_033", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 18.72, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_033", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_034", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "973acef56bf70feefa8264d4e9f300fc", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_034", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["66922902710d126a0e7d26b0e3805106"]}}
+{"case_id": "EC_034", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 146.43, "item_plus_freight_brl": 146.43, "payment_matches_items": true}}
+{"case_id": "EC_034", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["973acef56bf70feefa8264d4e9f300fc:1"], "late_seller_ids": ["66922902710d126a0e7d26b0e3805106"]}}
+{"case_id": "EC_034", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 36.43, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_034", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_035", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "2478ddd1d1395639b71cf0d498d8dbf6", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_035", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["4e17c65a516f69d023a2ae78b84f28d6"]}}
+{"case_id": "EC_035", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 41.85, "item_plus_freight_brl": 41.85, "payment_matches_items": true}}
+{"case_id": "EC_035", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_035", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_035", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_036", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "c609f82bcf7a90292a5940205ebd7e93", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_036", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "unavailable", "item_count": 0, "seller_ids": []}}
+{"case_id": "EC_036", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 117.78, "item_plus_freight_brl": 0.0, "payment_matches_items": false}}
+{"case_id": "EC_036", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_036", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unavailable_order_paid", "case_status": "action_required", "recommended_refund_brl": 117.78, "cause_code": "ORDER_UNAVAILABLE_AFTER_PAYMENT"}}
+{"case_id": "EC_036", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 3}}
+{"case_id": "EC_037", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "b90e46cdc30adec2f0fa041984341170", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_037", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["1ca7077d890b907f89be8c954a02686a"]}}
+{"case_id": "EC_037", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 163.79, "item_plus_freight_brl": 163.79, "payment_matches_items": true}}
+{"case_id": "EC_037", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["b90e46cdc30adec2f0fa041984341170:1"], "late_seller_ids": ["1ca7077d890b907f89be8c954a02686a"]}}
+{"case_id": "EC_037", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 14.79, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_037", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_038", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "6b27933c6a46e3d66203137ad1fdb678", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_038", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["46dc3b2cc0980fb8ec44634e21d2718e"]}}
+{"case_id": "EC_038", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 205.26, "item_plus_freight_brl": 205.26, "payment_matches_items": true}}
+{"case_id": "EC_038", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_038", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_038", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_039", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "44a03ff139461361ec4cce7949663c2f", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_039", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["da8622b14eb17ae2831f4ac5b9dab84a"]}}
+{"case_id": "EC_039", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 89.19, "item_plus_freight_brl": 89.19, "payment_matches_items": true}}
+{"case_id": "EC_039", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_039", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_039", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_040", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "11bc240af3d9e1f77218715480a65b77", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_040", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["fe2032dab1a61af8794248c8196565c9"]}}
+{"case_id": "EC_040", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 257.93, "item_plus_freight_brl": 257.93, "payment_matches_items": true}}
+{"case_id": "EC_040", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_040", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_040", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_041", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "64a8b3b4c19751b51d211deb32fdc67b", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_041", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["fc5a0d7a310a7a41abf86a458585ff2b"]}}
+{"case_id": "EC_041", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 53.19, "item_plus_freight_brl": 53.19, "payment_matches_items": true}}
+{"case_id": "EC_041", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_041", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 53.19, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_041", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_042", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "8a5fc33c79bf3f4d9bbcc3dceb6b67c4", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_042", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["6bbcb8924baf70b7fe2fe2097e8cd407"]}}
+{"case_id": "EC_042", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 269.73, "item_plus_freight_brl": 269.73, "payment_matches_items": true}}
+{"case_id": "EC_042", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_042", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_042", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_043", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "3ef6bcdda6193f8657168ba7e8b3e948", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_043", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["46dc3b2cc0980fb8ec44634e21d2718e"]}}
+{"case_id": "EC_043", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 217.96, "item_plus_freight_brl": 217.96, "payment_matches_items": true}}
+{"case_id": "EC_043", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["3ef6bcdda6193f8657168ba7e8b3e948:1"], "late_seller_ids": ["46dc3b2cc0980fb8ec44634e21d2718e"]}}
+{"case_id": "EC_043", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 17.97, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_043", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_044", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "d671370d11048a2dab56335d3d91823e", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_044", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["4a3ca9315b744ce9f8e9374361493884"]}}
+{"case_id": "EC_044", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 52.1, "item_plus_freight_brl": 52.1, "payment_matches_items": true}}
+{"case_id": "EC_044", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": ["d671370d11048a2dab56335d3d91823e:1"], "late_seller_ids": ["4a3ca9315b744ce9f8e9374361493884"]}}
+{"case_id": "EC_044", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_seller", "case_status": "action_required", "recommended_refund_brl": 15.1, "cause_code": "SELLER_HANDOFF_AFTER_LIMIT"}}
+{"case_id": "EC_044", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_045", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "d67b79fea59821fda4d363d337a56c3a", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_045", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "canceled", "item_count": 1, "seller_ids": ["5a8e7d5003a1f221f9e1d6e411de7c23"]}}
+{"case_id": "EC_045", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 69.07, "item_plus_freight_brl": 69.07, "payment_matches_items": true}}
+{"case_id": "EC_045", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_045", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "canceled_order_paid", "case_status": "action_required", "recommended_refund_brl": 69.07, "cause_code": "ORDER_CANCELED_AFTER_PAYMENT"}}
+{"case_id": "EC_045", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_046", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "2208f3a59d7067fe62c900692f5fdcaf", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_046", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["fde0cc9ea29c8ccfc0a2c22256a58c71"]}}
+{"case_id": "EC_046", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 2, "payment_total_brl": 126.01, "item_plus_freight_brl": 126.01, "payment_matches_items": true}}
+{"case_id": "EC_046", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_046", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "valid_split_payment", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "MULTIPLE_PAYMENTS_RECONCILED"}}
+{"case_id": "EC_046", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 6}}
+{"case_id": "EC_047", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "b04477ada8d2ad7fa9d95358baaa785d", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_047", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["b4ffb71f0cb1b1c3d63fad021ecf93e1"]}}
+{"case_id": "EC_047", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 42.8, "item_plus_freight_brl": 42.8, "payment_matches_items": true}}
+{"case_id": "EC_047", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_047", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_047", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_048", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "adc253f1977c81c2c29dc7b9dd23d538", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_048", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["c3867b4666c7d76867627c2f7fb22e21"]}}
+{"case_id": "EC_048", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 61.4, "item_plus_freight_brl": 61.4, "payment_matches_items": true}}
+{"case_id": "EC_048", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": false, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_048", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "unsupported_late_claim", "case_status": "no_action", "recommended_refund_brl": 0.0, "cause_code": "DELIVERY_WITHIN_ESTIMATE"}}
+{"case_id": "EC_048", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_049", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "5b9e9502eca103a28ea22a94c65e3950", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_049", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["955fee9216a65b617aa5c0531780ce60"]}}
+{"case_id": "EC_049", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 45.3, "item_plus_freight_brl": 45.3, "payment_matches_items": true}}
+{"case_id": "EC_049", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_049", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 15.31, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_049", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
+{"case_id": "EC_050", "agent": "CoordinatorAgent", "action": "receive_case_and_handoff", "output": {"order_id": "af0bbb47f125381ce9f3597dc70ef07b", "policy_version": "EC_POLICY_V1"}}
+{"case_id": "EC_050", "agent": "OrderSellerAgent", "action": "load_order_items_sellers", "output": {"order_found": true, "order_status": "delivered", "item_count": 1, "seller_ids": ["8b321bb669392f5163d04c59e235e066"]}}
+{"case_id": "EC_050", "agent": "PaymentAgent", "action": "reconcile_payments", "output": {"payment_count": 1, "payment_total_brl": 23.6, "item_plus_freight_brl": 23.6, "payment_matches_items": true}}
+{"case_id": "EC_050", "agent": "DeliveryAgent", "action": "compare_delivery_dates", "output": {"delivered_after_estimate": true, "late_item_ids": [], "late_seller_ids": []}}
+{"case_id": "EC_050", "agent": "PolicyAgent", "action": "apply_priority_policy", "output": {"primary_issue": "late_delivery_logistics", "case_status": "action_required", "recommended_refund_brl": 14.1, "cause_code": "CARRIER_DELIVERED_AFTER_ESTIMATE"}}
+{"case_id": "EC_050", "agent": "VerifierAgent", "action": "validate_output_schema_and_evidence", "output": {"errors": [], "evidence_count": 5}}
