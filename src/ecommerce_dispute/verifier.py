@@ -30,6 +30,19 @@ VALID_ACTIONS = {
     "reject_late_refund",
 }
 
+EXPECTED_NESTED_KEYS = {
+    "assessment": {"primary_issue", "case_status", "confidence"},
+    "affected_entities": {"order_ids", "item_ids", "seller_ids", "payment_ids"},
+    "root_cause_analysis": {"ranked_causes", "responsible_parties"},
+    "financial_resolution": {
+        "currency",
+        "item_total_brl",
+        "freight_total_brl",
+        "payment_total_brl",
+        "recommended_refund_brl",
+    },
+}
+
 
 class VerifierAgent:
     name = "verifier_agent"
@@ -118,6 +131,11 @@ class VerifierAgent:
         if output.get("case_id") != case.case_id:
             errors.append("case_id does not match input")
 
+        for section, expected_keys in EXPECTED_NESTED_KEYS.items():
+            value = output.get(section)
+            if not isinstance(value, dict) or set(value) != expected_keys:
+                errors.append(f"{section} keys do not exactly match the contract")
+
         assessment = output.get("assessment", {})
         issue = assessment.get("primary_issue")
         if issue not in VALID_ISSUES:
@@ -151,6 +169,8 @@ class VerifierAgent:
         }
         if entities != expected_entities:
             errors.append("affected_entities do not match source rows")
+        if any(not isinstance(entities.get(name), list) for name in expected_entities):
+            errors.append("every affected entity set must be a list")
         if any(len(value) > 5 for value in entities.values() if isinstance(value, list)):
             errors.append("an entity set exceeds the limit of 5")
 
@@ -172,6 +192,9 @@ class VerifierAgent:
                     errors.append(f"{field} does not match CSV total")
 
         causes = output.get("root_cause_analysis", {}).get("ranked_causes", [])
+        if not isinstance(causes, list):
+            errors.append("ranked_causes must be a list")
+            causes = []
         if len(causes) < 1 or len(causes) > 3:
             errors.append("ranked_causes count must be in [1, 3]")
         elif issue in ROOT_CAUSE_BY_ISSUE and causes[0] != {
@@ -179,12 +202,19 @@ class VerifierAgent:
             "rank": 1,
         }:
             errors.append("rank 1 root cause does not match primary issue")
+        if any(not isinstance(cause, dict) or set(cause) != {"cause_code", "rank"} for cause in causes):
+            errors.append("each ranked cause must contain only cause_code and rank")
 
         parties = output.get("root_cause_analysis", {}).get(
             "responsible_parties", []
         )
+        if not isinstance(parties, list):
+            errors.append("responsible_parties must be a list")
+            parties = []
         if len(parties) > 3:
             errors.append("responsible_parties exceeds the limit of 3")
+        if any(not isinstance(party, dict) or set(party) != {"party_type", "party_id"} for party in parties):
+            errors.append("each responsible party must contain only party_type and party_id")
         if parties != expected_policy["responsible_parties"]:
             errors.append("responsible_parties do not match source facts and policy")
         try:
@@ -198,10 +228,16 @@ class VerifierAgent:
             errors.append("resolution action does not match source facts and policy")
 
         actions = output.get("resolution_actions", [])
+        if not isinstance(actions, list):
+            errors.append("resolution_actions must be a list")
+            actions = []
         if len(actions) > 5 or any(action not in VALID_ACTIONS for action in actions):
             errors.append("resolution_actions is invalid")
 
         evidence = output.get("evidence_ids", [])
+        if not isinstance(evidence, list) or any(not isinstance(item, str) for item in evidence):
+            errors.append("evidence_ids must be a list of strings")
+            evidence = []
         if len(evidence) > 10 or len(evidence) != len(set(evidence)):
             errors.append("evidence_ids must be unique and contain at most 10 IDs")
         valid_evidence = {
@@ -215,7 +251,7 @@ class VerifierAgent:
                 for row in payment_finding["payments"]
             ),
             *(f"seller:{seller_id}" for seller_id in order_finding["seller_ids"]),
-            *(f"policy:{cause}" for cause in ROOT_CAUSE_BY_ISSUE.values()),
+            f"policy:{ROOT_CAUSE_BY_ISSUE[issue]}" if issue in VALID_ISSUES else "",
         }
         invalid_evidence = sorted(set(evidence) - valid_evidence)
         if invalid_evidence:
@@ -225,6 +261,15 @@ class VerifierAgent:
         )
         if expected_policy_evidence not in evidence:
             errors.append("policy evidence for the selected issue is missing")
+        required_evidence = {
+            f"order:{case.order_id}",
+            *(f"item:{item_id}" for item_id in entities.get("item_ids", [])),
+            *(f"payment:{payment_id}" for payment_id in entities.get("payment_ids", [])),
+            *(f"seller:{seller_id}" for seller_id in entities.get("seller_ids", [])),
+        }
+        missing_evidence = sorted(required_evidence - set(evidence))
+        if missing_evidence:
+            errors.append(f"affected entities missing evidence IDs: {missing_evidence}")
 
         if errors:
             raise ValueError(f"{case.case_id}: " + "; ".join(errors))

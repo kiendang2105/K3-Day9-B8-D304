@@ -40,7 +40,7 @@ Tên file phải được đổi thành
 | Áp đúng sáu policy rule theo priority | `src/ecommerce_dispute/agents.py` | 50 decision thuộc đủ 6 issue | `python validate_outputs.py` |
 | Xác minh entity/evidence và tiền | `src/ecommerce_dispute/verifier.py` | 50 verification pass | Tìm `verification_passed` trong trace |
 | Sinh output | `output/EC_001.json`…`EC_050.json` | Chính xác 50 JSON | Đếm file và chạy validator |
-| Ghi audit artifact | `logging/trace.jsonl`, `logging/metadata.json` | 1.021 trace record, 300 inference thật | Đọc `run_completed` cuối trace |
+| Ghi audit artifact | `trace.jsonl`, `metadata.json` | 1.021 trace record, 300 inference thật | Đọc `run_completed` cuối trace |
 | Kiểm thử end-to-end | `tests/test_pipeline.py` | 2/2 test pass | `python -m unittest discover -s tests -v` |
 
 Artifact cụ thể là bộ 50 output đã được kiểm tra lại từ CSV. Lần chạy chính thức
@@ -87,11 +87,13 @@ item bằng carrier date lớn hơn `shipping_limit_date`.
 python run.py
 python validate_outputs.py
 python -m unittest discover -s tests -v
+python package_submission.py
+python audit_submission.py
 ```
 
 - **Kết quả mong đợi:** đủ 50 output, không có ID giả, tổng tiền và policy đúng.
 - **Kết quả thực tế:** `PASS: exactly 50 outputs satisfy schema, references, money and policy`; 2 test `OK`.
-- **Artifact/log:** `output/`, `logging/trace.jsonl`, `logging/metadata.json`; không chứa secret.
+- **Artifact/log:** `output/`, `trace.jsonl`, `metadata.json`; không chứa secret.
 
 ## 5. Một quyết định kỹ thuật quan trọng
 

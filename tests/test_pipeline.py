@@ -82,6 +82,18 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "violates EC_POLICY_V1 priority"):
                 validate_main(common)
 
+            tampered["assessment"]["primary_issue"] = "late_delivery_seller"
+            tampered["evidence_ids"].append("policy:DELIVERY_WITHIN_ESTIMATE")
+            tampered_path.write_text(json.dumps(tampered), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid evidence IDs"):
+                validate_main(common)
+
+            tampered["evidence_ids"].pop()
+            tampered["assessment"]["explanation"] = "unexpected field"
+            tampered_path.write_text(json.dumps(tampered), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "keys do not exactly match"):
+                validate_main(common)
+
 
 if __name__ == "__main__":
     unittest.main()

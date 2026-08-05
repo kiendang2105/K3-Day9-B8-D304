@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .agents import DeliveryAgent, OrderSellerAgent, PaymentAgent
 from .model_client import ScriptedModelClient
+from .config import POLICY_VERSION
 from .repository import OlistRepository, load_cases
 from .tracing import TraceWriter
 from .verifier import VerifierAgent
@@ -24,6 +25,8 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     cases = load_cases(args.input_dir)
+    if any(case.policy_version != POLICY_VERSION for case in cases):
+        raise ValueError(f"Every input must use {POLICY_VERSION}")
     expected_names = {f"EC_{index:03d}.json" for index in range(1, 51)}
     actual_names = {path.name for path in args.output_dir.glob("*.json")}
     if actual_names != expected_names:

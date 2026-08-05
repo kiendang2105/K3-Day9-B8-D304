@@ -32,10 +32,10 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--data-dir", type=Path, default=Path("data"))
     result.add_argument("--output-dir", type=Path, default=Path("output"))
     result.add_argument(
-        "--trace-file", type=Path, default=Path("logging/trace.jsonl")
+        "--trace-file", type=Path, default=Path("trace.jsonl")
     )
     result.add_argument(
-        "--metadata-file", type=Path, default=Path("logging/metadata.json")
+        "--metadata-file", type=Path, default=Path("metadata.json")
     )
     return result
 

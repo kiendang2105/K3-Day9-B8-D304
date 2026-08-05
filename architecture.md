@@ -46,7 +46,7 @@ flowchart LR
 ```
 
 Mỗi mũi tên có nhãn là một handoff thực tế. Handoff được ghi thành record
-`event="handoff"` trong `logging/trace.jsonl`, gồm `case_id`, agent gửi, agent
+`event="handoff"` trong `trace.jsonl`, gồm `case_id`, agent gửi, agent
 nhận và tên artifact. Coordinator không giả lập nhiều vai trò trong một prompt;
 từng domain agent là một class riêng, tạo finding riêng và chỉ trao đổi qua
 contract chuẩn hóa.
@@ -140,12 +140,12 @@ Hai lớp kiểm tra được dùng: Verifier Agent chặn từng case trong lú
 
 ## 7. Trace, metadata và khả năng tái lập
 
-- `logging/trace.jsonl` bị truncate khi bắt đầu run, nên chỉ chứa lần chạy mới nhất.
+- `trace.jsonl` ở root repo bị truncate khi bắt đầu run, nên chỉ chứa lần chạy mới nhất.
 - Trace ghi `run_started`, phân tích từng agent, mọi handoff, verification,
   `output_written`, `run_completed` và từng `model_inference_completed`.
 - Model trace có request ID, configured/resolved model, provider, token usage,
   latency và SHA-256 của response; không ghi API key.
-- `logging/metadata.json` ghi model, parameter size, framework, Python/platform,
+- `metadata.json` ở root repo ghi model, parameter size, framework, Python/platform,
   thời điểm chạy, số case, phân bố issue và tổng token API.
 - Không secret hoặc nội dung `.env` nào được ghi vào output, trace hay metadata.
 
@@ -158,9 +158,30 @@ python run.py
 python validate_outputs.py
 python -m unittest discover -s tests -v
 python package_submission.py
+python audit_submission.py
 ```
 
 Lần chạy thật được lưu trong repo đã xử lý 50 case, tạo 300 inference bằng
 Llama 3.1 8B và 50 verification pass. Trace có 19 guardrail override, 0 API
 retry; metadata ghi 69.341 token. ZIP nộp bài chỉ chứa `output/EC_*.json`, không
 bao gồm source hoặc audit log.
+
+## 9. Đối chiếu trực tiếp với rubric
+
+| Thành phần chấm | Nguồn quyết định | Kiểm tra trước khi ghi/nộp |
+|---|---|---|
+| Primary issue và confidence (20%) | Policy Agent áp sáu rule theo đúng priority | Enum, priority, status và confidence `[0, 1]` |
+| Affected entities (20%) | Các row order, item, seller và payment đã join | ID phải khớp CSV, đúng format và không quá 5 mỗi nhóm |
+| Root cause và responsible parties (15%) | Ánh xạ một-một từ issue sang root cause; seller vi phạm lấy theo item | Cause hạng 1 và party được tính độc lập lại trong Verifier |
+| Evidence IDs (15%) | ID dựng trực tiếp từ row nguồn và policy được chọn | Không false positive, không trùng, đủ evidence cho mọi affected entity, tối đa 10 |
+| Financial resolution (20%) | Tổng `Decimal` của price, freight và từng payment row | Làm tròn 2 chữ số; refund tính lại độc lập theo policy |
+| Resolution actions (10%) | Action ánh xạ từ rule thắng theo priority | Đúng enum, đúng refund status và tối đa 5 action |
+
+Confidence phản ánh độ trực tiếp của bằng chứng: `0.99` cho trạng thái/payment định lượng
+trực tiếp, `0.98` cho kết luận cần đối chiếu hai mốc giao hàng và `0.97` cho việc bác claim
+cần đồng thời xác minh giao đúng hạn lẫn payment khớp. Không dùng nội dung khiếu nại để
+tự tạo thêm sự kiện ngoài CSV.
+
+`audit_submission.py` là preflight cuối: chạy lại validator, kiểm tra artefact ở root,
+chứng minh toàn bộ 300 call dùng đúng model 8B, kiểm tra trace đủ 50 case, quét secret
+trong file Git đang quản lý và mở ZIP để xác nhận đúng 50 JSON ở root archive.
