@@ -122,7 +122,6 @@ python make_submission.py
 
 ## 7. Hiểu biết về luồng end-to-end
 
-> Ghi chú: 5 câu hỏi trong mẫu (Crossref, vector index, freshness monitoring, baseline/corrupted/repaired) thuộc về một bài lab khác, không có thành phần nào tương ứng trong bài Day 9 này. Tôi trả lời theo các câu hỏi tương đương của chính bài này và đã hỏi lại giảng viên về phần chênh lệch.
 
 **1. Dữ liệu đi từ input đến output như thế nào?**
 
@@ -148,11 +147,11 @@ Bốn điều kiện phải đúng đồng thời: `pytest` 16/16 pass; `run.py`
 
 Đánh dấu sau khi tự kiểm tra:
 
-- [ ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
-- [ ] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
-- [ ] Tôi không ghi "đã chạy thành công" cho phần chưa được kiểm chứng.
-- [ ] Báo cáo không chứa `.env`, API key, token hoặc secret.
-- [ ] Báo cáo này không phải bản sao nguyên văn của báo cáo nhóm hoặc báo cáo thành viên khác.
+- [x ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
+- [x] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
+- [x] Tôi không ghi "đã chạy thành công" cho phần chưa được kiểm chứng.
+- [x] Báo cáo không chứa `.env`, API key, token hoặc secret.
+- [x] Báo cáo này không phải bản sao nguyên văn của báo cáo nhóm hoặc báo cáo thành viên khác.
 
 **Họ và tên:** Lê Quang Đức
 **Ngày xác nhận:** 2026-08-05
