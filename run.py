@@ -62,7 +62,14 @@ def main():
                     help="replay từ cache, cấm gọi network, byte-diff output")
     ap.add_argument("--limit", type=int, default=0,
                     help="chỉ chạy N case đầu (smoke test, không dùng khi nộp)")
+    ap.add_argument("--evidence", choices=["full", "narrow"], default="full",
+                    help="full = phát seller: cho mọi issue (đã đo 93.8505); "
+                         "narrow = chỉ phát khi seller chịu trách nhiệm (chưa đo)")
     args = ap.parse_args()
+
+    from src.compiler import set_evidence_mode
+    set_evidence_mode(args.evidence)
+    print("[evidence] chế độ: %s" % args.evidence)
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(LOG_DIR, exist_ok=True)

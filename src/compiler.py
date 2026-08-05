@@ -44,11 +44,30 @@ def build_entities(issue, f):
 #   2. Thứ tự trong worked example đúng bằng thứ tự một vòng lặp sinh đồng nhất.
 #   3. Worked example phát trọn bộ ID dựng được của đơn đó, không bỏ sót gì.
 # Ảnh hưởng 34/50 case; tối đa 8 evidence/case, cap là 10.
+#
+# Hai cách đọc được giữ song song vì chưa phân định được bằng dữ liệu:
+#   "full"   — phát seller: cho mọi issue có seller (đã đo: 93.8505 điểm)
+#   "narrow" — chỉ phát seller: khi seller là bên chịu trách nhiệm (CHƯA đo)
+# Ví dụ mẫu README là case late_delivery_seller nên CÓ seller: — cả hai cách đọc
+# đều tái tạo đúng ví dụ đó, nên ví dụ không phân định được. Chỉ có cách nộp thử
+# rồi so điểm mới biết. Đổi bằng: python run.py --evidence narrow
+EVIDENCE_MODE = "full"
+
+
+def set_evidence_mode(mode):
+    global EVIDENCE_MODE
+    assert mode in ("full", "narrow"), mode
+    EVIDENCE_MODE = mode
+
+
 def build_evidence(f, verdict, entities):
     order_ev = ["order:%s" % f.order_id] if f.order_found else []
     policy_ev = ["policy:%s" % verdict.cause_code]
 
-    seller_ev = ["seller:%s" % s for s in entities["seller_ids"]][:CAP_PARTIES]
+    if EVIDENCE_MODE == "narrow" and verdict.primary_issue != "late_delivery_seller":
+        seller_ev = []
+    else:
+        seller_ev = ["seller:%s" % s for s in entities["seller_ids"]][:CAP_PARTIES]
 
     item_ev = ["item:%s" % e for e in entities["item_ids"]]
     pay_ev = ["payment:%s" % e for e in entities["payment_ids"]]

@@ -131,6 +131,8 @@ python make_submission.py
 
 `DataGateway` cắt cho mỗi agent một view riêng. Ba agent domain (Order & Seller, Delivery, Payment) chạy độc lập, mỗi agent trả phiếu về blackboard. Blackboard gom 6 fact đã chốt rồi handoff sang Policy Agent — đây là handoff thật, Policy Agent chỉ nhận kết quả đã xử lý của các agent khác chứ không đọc lại CSV. Mỗi bước để lại một event trong `trace.jsonl` với đủ `from`, `to`, `field_names`.
 
+Blackboard ở đây là như một bản trắc nghiệm cho agent điền theo nhiêm vụ của mình
+
 **3. Vì sao code quyết định thay vì agent?**
 
 Vì bảng quy tắc là cơ học và model ≤10B sai ở đúng chỗ đắt tiền nhất. Agent vẫn có giá trị: 342 phiếu là 342 lần đối chứng độc lập, và Policy Agent xác nhận đúng cả 50/50 verdict của `PolicyEngine`.
@@ -147,7 +149,7 @@ Bốn điều kiện phải đúng đồng thời: `pytest` 16/16 pass; `run.py`
 
 Đánh dấu sau khi tự kiểm tra:
 
-- [x ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
+- [x] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
 - [x] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
 - [x] Tôi không ghi "đã chạy thành công" cho phần chưa được kiểm chứng.
 - [x] Báo cáo không chứa `.env`, API key, token hoặc secret.
