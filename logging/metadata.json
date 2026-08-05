@@ -1,0 +1,107 @@
+{
+  "run_id": "r1785901810",
+  "policy_version": "EC_POLICY_V1",
+  "framework": "custom-python-orchestrator (OpenAI-compatible client, NVIDIA NIM)",
+  "agents_enabled": true,
+  "models": [
+    {
+      "agent": "order_seller",
+      "model_id": "meta/llama-3.1-8b-instruct",
+      "params_b": 8.0,
+      "under_10b": true
+    },
+    {
+      "agent": "delivery",
+      "model_id": "meta/llama-3.1-8b-instruct",
+      "params_b": 8.0,
+      "under_10b": true
+    },
+    {
+      "agent": "payment",
+      "model_id": "meta/llama-3.1-8b-instruct",
+      "params_b": 8.0,
+      "under_10b": true
+    },
+    {
+      "agent": "policy",
+      "model_id": "nvidia/nvidia-nemotron-nano-9b-v2",
+      "params_b": 9.0,
+      "under_10b": true
+    }
+  ],
+  "max_params_b": 9.0,
+  "decoding": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 0,
+    "answer_space": "closed-vocabulary ballot (single token index)"
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "provider_base_url": "https://integrate.api.nvidia.com/v1"
+  },
+  "artifacts": {
+    "trace_jsonl_sha256": "cbe3bca9603d182bcdc1b4f7e59136df52f1a15bb51e0ee408e5f8806212e4f9",
+    "n_cases": 50,
+    "outputs_sha256": {
+      "EC_001.json": "045e9a5253923af66ac4da0b8dc946bf541ab4bf79767c2f486c5ac0fe91ac03",
+      "EC_002.json": "738485a85d40e89961256689ecafc558f6a587fcab51e8d4c59598eecb2604f0",
+      "EC_003.json": "b42398e776b42f799594797cfab242540b5bb691eb33364d7c0a7a923407dd29",
+      "EC_004.json": "902ae5086345b11925523e061ecff9ecf4c445869f977e40860e5f71406ada8a",
+      "EC_005.json": "aaa417dd2f672b1c1cb1fbff53f246a68e3323f316cfd90e298b776cd2455087",
+      "EC_006.json": "ad284482c36defe43cc73b0497d84093f2b5cbf5136295f286ad694d793e1c35",
+      "EC_007.json": "5e12e457182dcd367958e4d557975e26291fb2c7fbb1a2e1ea6642ed0d696dd8",
+      "EC_008.json": "a2abb177a9c6381df6e18d7e38ef6afd7a3161d1d819bb7e24895fdd6df13f15",
+      "EC_009.json": "6d6632d8187d9942349f3b359323d2e3eebe2a32d6886613d40df2ec635489f7",
+      "EC_010.json": "07ff3f70bbdeb5a85f2451d180eb117e7eba9b914fe36ccab25cb95cff0cd468",
+      "EC_011.json": "8c20096727e1a39758a41d91d6c942b59eccad6d38b21b08722f58b8d8b12b96",
+      "EC_012.json": "f9cb0bfe7dc1dffaf9b386ba607be77d6518a8964c559b184affdaf9bf429193",
+      "EC_013.json": "9533267c21a055337dc724cf23e6a7ef6b48a391c53cbcf37a45f81b302c0d46",
+      "EC_014.json": "34dd3d6797659cb4014dbe70c47f1a012783fa4d35c37377d5b3252a2ca9a72f",
+      "EC_015.json": "3b2953aeafda0437aa855bcf190869cdc81e610238a2737ae6f192c620e40039",
+      "EC_016.json": "cc24e588d94d1c6a82d5b112ea43215b57c0b5f43209b107eb860bac4d56f9d4",
+      "EC_017.json": "6af7ddfbe01d8deea2b1d5e2021390aadf43d30ec0509dcac60fa1bd20ee3b93",
+      "EC_018.json": "c153a93a723d3e6fafe0c77667551c2a76d0724f2c7c5232d61bb0d169b76d20",
+      "EC_019.json": "53c7517e47e80e621ba3b55f7327ecb665689ed71e1db774abba1471ae507ff4",
+      "EC_020.json": "e66a6a6a683b27ac84e65eb844a85274a5b7d15b3773320c49c1bc3d8a4628eb",
+      "EC_021.json": "fa0078416ec72ababac8723ae6a68861cb155f2aa7e454f483dd056a4ffac3a3",
+      "EC_022.json": "62563671bcf3f4aa6389d091e00782d0a9be890e4e37f30bd470ce1aeae5ea4e",
+      "EC_023.json": "e489e76325d2bcc7079bbcdccb35a842ea1c99c67d9fe4d85810dba63fc80776",
+      "EC_024.json": "d1cb6a4a535d47b3aa2e130795da72e54460a7fd047b54df960c036140aa0635",
+      "EC_025.json": "fd49c62d631de95b27e435daf4efefd7022b09ff0cb7ee16a6667baf81b5d3c9",
+      "EC_026.json": "3b173c42c69fcf8e91b0b6a0812ed09f8c16e7f62796e6996cf643bb519f7040",
+      "EC_027.json": "14d147fc92801d896331b7c59ff74bbb263a7d45416ca8dae1d91e814e0b3350",
+      "EC_028.json": "7744ecba82fdcc881219ab8b4bba2f1aba04a9cf94d14051615e6da959cf0612",
+      "EC_029.json": "3342c3638484455924b4dbd0e2281f453c4365cf82f10c85ac63ee8475af8462",
+      "EC_030.json": "c2507f52682baf0a19a03769194fa729b16e358c4eb86636f31f8ade9efef4a7",
+      "EC_031.json": "44597f0a3084b9fa786cb7f0514a14822efb71bbba25f2c40ee541ebafbed04a",
+      "EC_032.json": "14da64a3a925c180dfbbd0c163bab7cecd646609f787935868bb954d4b2093ca",
+      "EC_033.json": "c7be0ae4e118a72f606be278aaecdd7db58a0fccdd6e48955408a20eba23d531",
+      "EC_034.json": "ee0ed4f66538e717106117a23cf112764847fcd1fcb2f6d1d785988d5e326a59",
+      "EC_035.json": "2766acd95ef6060b249ff6dd05adc82057f20500a063ca9afc33a8d48e0f09d7",
+      "EC_036.json": "7d10853a3a763cd49825ad0962befb606f7ab3841a4a2197137ee6d1de4aee4c",
+      "EC_037.json": "5994985d67e59aead91c229d4da7fc1e8f738faf5ada11563f1959dcff07a535",
+      "EC_038.json": "8f907f7e74a8b0222f2f7498d96156a2169ab1ada53b8b64c402492c3f5bb431",
+      "EC_039.json": "6c43fc1554295fbf5e41a20cb5c71eacd40d6d2f08e69d872e3b0ee8b72453d0",
+      "EC_040.json": "62cd5c472c7afe65f6af20aa85aef90ce4d3ede132cd3c0b3e694249fe4dbb3b",
+      "EC_041.json": "ccd6e01c15eb92047d944e5865a9d50aef918f35292eab1976634eec971f7c78",
+      "EC_042.json": "7512a5985bce8b7e4cddc4c36435cb653e471152f549a619ee1036ccf532d9a7",
+      "EC_043.json": "906baf774b74c4e173f6639673312284f4d01fcf08faf173d0a7c5d9c5a2a612",
+      "EC_044.json": "0293ee77f30ccece2c5abe898373ec1dd464b616c6dd54e2273339a6fb2ec686",
+      "EC_045.json": "a0ad34bf124576d47f70908d72952a6b4333b6a78dec652723f7d121d5171060",
+      "EC_046.json": "5a254bbfb5aed02a5ac468dddc1ea957a5aca4c4c626a94055023e3ed3c87133",
+      "EC_047.json": "516a62882944424a0665659a778ffb803a8bd3da29f82d4457ba7ca5903cb2f6",
+      "EC_048.json": "4713e4f73ba1dc7bbc10643f1a1fcd1f9cf9e7b92cc05c5dfe6cdddef9513f57",
+      "EC_049.json": "c9eceab98b42ec9c38df5bd9fc5d4553acc3a466db1b1709a3cfa6666ff262e0",
+      "EC_050.json": "2d0fbc03a963be5b58d12f9ffea3f263408cb227d51b60dfd9aa2a1975feccba"
+    }
+  },
+  "generated_at": "2026-08-05T10:51:05",
+  "agent_stats": {
+    "calls": 7,
+    "cache_hits": 335,
+    "abstain": 0,
+    "disagree_with_code": 21
+  }
+}
